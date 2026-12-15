@@ -844,7 +844,7 @@ export function StudioSections({
             </div>
           </Reveal>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {STUDIO_TEAM.map((member, index) => (
               <Reveal key={member.name} delay={index * 90} className="h-full">
                 <div

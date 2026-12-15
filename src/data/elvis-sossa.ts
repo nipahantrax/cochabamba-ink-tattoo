@@ -43,6 +43,8 @@ import artistClaudio from "@/assets/artists/claudio.webp";
 import artistClaudioCutout from "@/assets/artists/claudio-cutout.webp";
 import artistIveth from "@/assets/artists/iveth.webp";
 import artistIvethCutout from "@/assets/artists/iveth-cutout.webp";
+import artistKevin from "@/assets/artists/kevin.webp";
+import artistKevinCutout from "@/assets/artists/kevin-cutout.webp";
 import elvisReal1 from "@/assets/works/elvis-real-1.webp";
 import elvisReal2 from "@/assets/works/elvis-real-2.webp";
 import elvisReal3 from "@/assets/works/elvis-real-3.webp";
@@ -78,6 +80,17 @@ import claudioWork4 from "@/assets/works/claudio-4.webp";
 import ivethWork1 from "@/assets/works/iveth-1.webp";
 import ivethWork2 from "@/assets/works/iveth-2.webp";
 import ivethWork5 from "@/assets/works/iveth-5.webp";
+import kevinWork1 from "@/assets/works/kevin-1.webp";
+import kevinWork2 from "@/assets/works/kevin-2.webp";
+import kevinWork3 from "@/assets/works/kevin-3.webp";
+import kevinWork4 from "@/assets/works/kevin-4.webp";
+import kevinWork5 from "@/assets/works/kevin-5.webp";
+import kevinWork6 from "@/assets/works/kevin-6.webp";
+import kevinWork7 from "@/assets/works/kevin-7.webp";
+import kevinWork8 from "@/assets/works/kevin-8.webp";
+import kevinWork9 from "@/assets/works/kevin-9.webp";
+import kevinWork10 from "@/assets/works/kevin-10.webp";
+import kevinWork11 from "@/assets/works/kevin-11.webp";
 
 export const STUDIO_INFO = {
   name: "Cochabamba Ink Tattoo Studio",
@@ -147,6 +160,17 @@ export const STUDIO_WORKS: TattooWork[] = [
   { id: "iveth-1", title: "Ear Styling Curado · Conch, Helix & Tragus", style: "Piercing", imageUrl: ivethWork1 },
   { id: "iveth-2", title: "Industrial & Helix en Titanio Grado Implante", style: "Piercing", imageUrl: ivethWork2 },
   { id: "iveth-5", title: "Vertical Labret & Micro-Dermal de Precisión", style: "Piercing", imageUrl: ivethWork5 },
+  { id: "kevin-1", title: "Cráneo & Mandala Ornamental Blackwork", style: "Blackwork", imageUrl: kevinWork1 },
+  { id: "kevin-2", title: "Ave Fénix Blackwork en Brazo", style: "Blackwork", imageUrl: kevinWork2 },
+  { id: "kevin-3", title: "Demonio Esqueleto Alado Blackwork", style: "Blackwork", imageUrl: kevinWork3 },
+  { id: "kevin-4", title: "Pez Escalar Ornamental Blackwork", style: "Blackwork", imageUrl: kevinWork4 },
+  { id: "kevin-5", title: "Ojo & Rayos Fine Line", style: "Fine Line", imageUrl: kevinWork5 },
+  { id: "kevin-6", title: "Retrato «Lula» Fine Line & Puntillismo", style: "Fine Line", imageUrl: kevinWork6 },
+  { id: "kevin-7", title: "Haku Dragón & Cerezos Color", style: "Japonés", imageUrl: kevinWork7 },
+  { id: "kevin-8", title: "Lirio Araña Rojo & Kanji 17:17", style: "Japonés", imageUrl: kevinWork8 },
+  { id: "kevin-9", title: "Girasol & Lirio en Banda Negra", style: "Neo Tradicional", imageUrl: kevinWork9 },
+  { id: "kevin-10", title: "Abejorro & Flores Color", style: "Neo Tradicional", imageUrl: kevinWork10 },
+  { id: "kevin-11", title: "Patita de Gato, Cascabel & Sakura", style: "New School", imageUrl: kevinWork11 },
 ];
 
 export const ELVIS_CHRONOLOGY: TimelineMilestone[] = [
@@ -485,6 +509,37 @@ Creo que el arte corporal y el cuidado profesional deben ir siempre de la mano. 
 
 Mi compromiso es trabajar con pasión, conocimiento y responsabilidad, porque tu confianza merece lo mejor.`,
   },
+  {
+    id: "kevin",
+    name: "Kevin",
+    role: "Artista Residente · Blackwork & Precisión",
+    heroEyebrow: "Blackwork · Contraste & Detalle · Cochabamba Ink",
+    specialty: "Blackwork · Fine Line · Contraste · Diseño Personalizado",
+    experience: "5+",
+    experienceLabel: "Años",
+    experienceDesc: "Años de trayectoria en Blackwork, técnica y precisión",
+    focusStat: "Blackwork · Contraste",
+    avatarUrl: artistKevin,
+    heroImageUrl: artistKevinCutout,
+    portfolioIds: [
+      "kevin-1",
+      "kevin-2",
+      "kevin-3",
+      "kevin-4",
+      "kevin-5",
+      "kevin-6",
+      "kevin-7",
+      "kevin-8",
+      "kevin-9",
+      "kevin-10",
+      "kevin-11",
+    ],
+    bio: `Mi nombre es Kevin, tengo 26 años de edad y soy tatuador en la ciudad de Cochabamba con 5 años de trayectoria en el arte corporal, enfocado en desarrollar trabajos que combinan técnica, creatividad y precisión.
+
+A lo largo de mi formación he consolidado mis habilidades principalmente en el estilo Blackwork, desarrollando una especial atención por la composición, el contraste y los detalles.
+
+Me caracterizo por mantener un compromiso constante con la calidad de mi trabajo, la atención personalizada y las buenas prácticas de higiene y bioseguridad, buscando ofrecer un servicio profesional que refleje dedicación, responsabilidad y respeto por el arte corporal.`,
+  },
 ];
 
 export const STUDIO_TEAM: StudioArtist[] = [
@@ -518,6 +573,12 @@ export const STUDIO_TEAM: StudioArtist[] = [
     role: "Body Piercer & Enfermera",
     specialty: "Piercing Anatómico · Bioseguridad Clínica · Joyería Titanio",
     bio: "Enfermera de formación y piercer por pasión: precisión anatómica, higiene hospitalaria y acompañamiento completo en cada perforación.",
+  },
+  {
+    name: "Kevin",
+    role: "Artista Residente · 5+ Años",
+    specialty: "Blackwork · Fine Line · Composición & Alto Contraste",
+    bio: "Tatuador cochabambino de 26 años enfocado en Blackwork, contraste marcado, precisión técnica y estricto compromiso con la bioseguridad.",
   },
 ];
 
