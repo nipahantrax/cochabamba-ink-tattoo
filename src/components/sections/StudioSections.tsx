@@ -191,9 +191,18 @@ export function StudioSections({
           {currentArtist.isFounder ? (
             <div className="grid gap-10 md:grid-cols-12 md:items-center">
               <Reveal className="md:col-span-7">
-                <div className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-4 py-1.5 text-[11px] font-bold tracking-[0.2em] text-gold-bright uppercase">
-                  <Crown className="h-3.5 w-3.5 text-gold" />
-                  Artista Principal & Fundador
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-4 py-1.5 text-[11px] font-bold tracking-[0.2em] text-gold-bright uppercase">
+                    <Crown className="h-3.5 w-3.5 text-gold" />
+                    Artista Principal & Fundador
+                  </div>
+                  <a
+                    href="#premios"
+                    className="inline-flex items-center gap-2 rounded-full border border-primary/55 bg-primary/15 px-4 py-1.5 text-[11px] font-bold tracking-[0.16em] text-foreground uppercase transition-colors hover:border-gold/60 hover:text-gold-bright"
+                  >
+                    <Trophy className="h-3.5 w-3.5 text-primary" />
+                    Organizadores · Convención de Tatuajes en Cochabamba
+                  </a>
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center gap-3 sm:flex-nowrap sm:gap-4">
