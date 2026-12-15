@@ -93,26 +93,15 @@ export function HeroSection({
 
       {/* Main Hero Visual Stage */}
       <div className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-end overflow-hidden pt-4 md:pt-6">
-        {/* Top-Left Studio Prestige Badge (Desktop) & Convention Organizer Pill */}
+        {/* Top-Left Studio Prestige Badge (Desktop) */}
         <div
-          className="animate-hero-rise absolute top-6 left-4 z-30 flex flex-wrap items-center gap-2 sm:left-8 lg:left-10"
+          className="animate-hero-rise absolute top-6 left-10 z-30 hidden items-center gap-2.5 rounded-full border border-gold/30 bg-background/70 px-4 py-2 backdrop-blur-md lg:flex"
           style={{ animationDelay: "120ms" }}
         >
-          <div className="hidden items-center gap-2.5 rounded-full border border-gold/30 bg-background/70 px-4 py-2 backdrop-blur-md lg:inline-flex">
-            <Award className="h-4 w-4 text-gold" />
-            <span className="text-[11px] font-semibold tracking-[0.18em] text-gold-bright uppercase">
-              Cochabamba, Bolivia · Desde 2009
-            </span>
-          </div>
-          {artist.isFounder && (
-            <a
-              href="#premios"
-              className="inline-flex items-center gap-1.5 rounded-full border border-primary/65 bg-primary/20 px-3 py-1.5 text-[9px] font-bold tracking-[0.14em] text-gold-bright uppercase shadow-[0_0_18px_oklch(0.55_0.24_25/35%)] backdrop-blur-md transition-colors hover:bg-primary/35 sm:px-4 sm:py-2 sm:text-[11px] sm:tracking-[0.16em]"
-            >
-              <Award className="h-3.5 w-3.5 shrink-0 text-primary sm:h-4 sm:w-4" />
-              <span>Organizadores · Convención de Tatuajes Cochabamba</span>
-            </a>
-          )}
+          <Award className="h-4 w-4 text-gold" />
+          <span className="text-[11px] font-semibold tracking-[0.18em] text-gold-bright uppercase">
+            Cochabamba, Bolivia · Desde 2009
+          </span>
         </div>
 
         {/* Top-Right Experience & Conventions Stat */}
