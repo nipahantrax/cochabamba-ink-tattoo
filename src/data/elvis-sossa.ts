@@ -77,9 +77,12 @@ import claudioWork1 from "@/assets/works/claudio-1.webp";
 import claudioWork2 from "@/assets/works/claudio-2.webp";
 import claudioWork3 from "@/assets/works/claudio-3.webp";
 import claudioWork4 from "@/assets/works/claudio-4.webp";
-import ivethWork1 from "@/assets/works/iveth-1.webp";
-import ivethWork2 from "@/assets/works/iveth-2.webp";
-import ivethWork5 from "@/assets/works/iveth-5.webp";
+import ivethWork1 from "@/assets/works/iveth-real-1.webp";
+import ivethWork2 from "@/assets/works/iveth-real-2.webp";
+import ivethWork3 from "@/assets/works/iveth-real-3.webp";
+import ivethWork4 from "@/assets/works/iveth-real-4.webp";
+import ivethWork5 from "@/assets/works/iveth-real-5.webp";
+import ivethWork6 from "@/assets/works/iveth-real-6.webp";
 import kevinWork1 from "@/assets/works/kevin-1.webp";
 import kevinWork2 from "@/assets/works/kevin-2.webp";
 import kevinWork3 from "@/assets/works/kevin-3.webp";
@@ -157,9 +160,12 @@ export const STUDIO_WORKS: TattooWork[] = [
   { id: "claudio-2", title: "Medusa Mitología Griega", style: "Realismo", imageUrl: claudioWork2 },
   { id: "claudio-3", title: "Atenea Clásica & Geometría", style: "Blackwork", imageUrl: claudioWork3 },
   { id: "claudio-4", title: "Poseidón & Tridente Fusión", style: "Realismo", imageUrl: claudioWork4 },
-  { id: "iveth-1", title: "Ear Styling Curado · Conch, Helix & Tragus", style: "Piercing", imageUrl: ivethWork1 },
-  { id: "iveth-2", title: "Industrial & Helix en Titanio Grado Implante", style: "Piercing", imageUrl: ivethWork2 },
-  { id: "iveth-5", title: "Vertical Labret & Micro-Dermal de Precisión", style: "Piercing", imageUrl: ivethWork5 },
+  { id: "iveth-1", title: "Helix Minimalista en Oro & Lóbulo", style: "Piercing", imageUrl: ivethWork1 },
+  { id: "iveth-2", title: "Nostril Sutil con Cristal de Precisión", style: "Piercing", imageUrl: ivethWork2 },
+  { id: "iveth-3", title: "Ear Curado · Trébol & Doble Helix", style: "Piercing", imageUrl: ivethWork3 },
+  { id: "iveth-4", title: "Piercing Nostril Femenino Titanio", style: "Piercing", imageUrl: ivethWork4 },
+  { id: "iveth-5", title: "Conch Anatómico & Corazón Cristal", style: "Piercing", imageUrl: ivethWork5 },
+  { id: "iveth-6", title: "Helix, Tragus & Aro Dorado Curado", style: "Piercing", imageUrl: ivethWork6 },
   { id: "kevin-1", title: "Cráneo & Mandala Ornamental Blackwork", style: "Blackwork", imageUrl: kevinWork1 },
   { id: "kevin-2", title: "Ave Fénix Blackwork en Brazo", style: "Blackwork", imageUrl: kevinWork2 },
   { id: "kevin-3", title: "Demonio Esqueleto Alado Blackwork", style: "Blackwork", imageUrl: kevinWork3 },
@@ -493,7 +499,10 @@ Cada proyecto se diseña desde cero junto al cliente bajo estrictos estándares 
     portfolioIds: [
       "iveth-1",
       "iveth-2",
+      "iveth-3",
+      "iveth-4",
       "iveth-5",
+      "iveth-6",
     ],
     bio: `Hola, soy Iveth: enfermera de formación, piercer por pasión.
 
