@@ -72,6 +72,8 @@ import paulWork3 from "@/assets/works/paul-3.webp";
 import paulWork4 from "@/assets/works/paul-4.webp";
 import paulWork5 from "@/assets/works/paul-5.webp";
 import paulWork6 from "@/assets/works/paul-6.webp";
+import paulWork7 from "@/assets/works/paul-7.webp";
+import paulWork8 from "@/assets/works/paul-8.webp";
 import paulCoverup from "@/assets/works/paul-coverup.webp";
 import claudioWork1 from "@/assets/works/claudio-1.webp";
 import claudioWork2 from "@/assets/works/claudio-2.webp";
@@ -156,6 +158,8 @@ export const STUDIO_WORKS: TattooWork[] = [
   { id: "paul-4", title: "Muerte Coronada 777 Black & Grey", style: "Blackwork", imageUrl: paulWork4 },
   { id: "paul-5", title: "Samurái & Dragón Black & Grey", style: "Japonés", imageUrl: paulWork5 },
   { id: "paul-6", title: "Cáliz & Serpientes con Rubíes", style: "Neo Tradicional", imageUrl: paulWork6 },
+  { id: "paul-7", title: "Rosas & Pluma Black & Grey", style: "Realismo", imageUrl: paulWork7 },
+  { id: "paul-8", title: "León Acuarela & Fusión Color", style: "Realismo", imageUrl: paulWork8 },
   { id: "claudio-1", title: "Zeus Escultura & Rayos Carmesí", style: "Realismo", imageUrl: claudioWork1 },
   { id: "claudio-2", title: "Medusa Mitología Griega", style: "Realismo", imageUrl: claudioWork2 },
   { id: "claudio-3", title: "Atenea Clásica & Geometría", style: "Blackwork", imageUrl: claudioWork3 },
@@ -453,6 +457,8 @@ Porque para mí, toda forma de belleza merece un lugar en la piel.`,
       "paul-4",
       "paul-5",
       "paul-6",
+      "paul-7",
+      "paul-8",
     ],
     bio: `Hola, soy Paul Cadena, alias Escribe: creando arte para que lo lleves con actitud.
 
