@@ -66,6 +66,9 @@ import manaliiWork3 from "@/assets/works/manalii-3.webp";
 import manaliiWork4 from "@/assets/works/manalii-4.webp";
 import manaliiWork5 from "@/assets/works/manalii-5.webp";
 import manaliiWork6 from "@/assets/works/manalii-6.webp";
+import manaliiWork7 from "@/assets/works/manalii-7.webp";
+import manaliiWork8 from "@/assets/works/manalii-8.webp";
+import manaliiWork9 from "@/assets/works/manalii-9.webp";
 import paulWork1 from "@/assets/works/paul-1.webp";
 import paulWork2 from "@/assets/works/paul-2.webp";
 import paulWork3 from "@/assets/works/paul-3.webp";
@@ -150,6 +153,9 @@ export const STUDIO_WORKS: TattooWork[] = [
   { id: "manalii-4", title: "Sukuna Anime Color & Sombras", style: "New School", imageUrl: manaliiWork4 },
   { id: "manalii-5", title: "Duende Mágico a Color", style: "Realismo", imageUrl: manaliiWork5 },
   { id: "manalii-6", title: "Rama de Sakura Delicada", style: "Fine Line", imageUrl: manaliiWork6 },
+  { id: "manalii-7", title: "Espectro & Sombras Blackwork", style: "Blackwork", imageUrl: manaliiWork7 },
+  { id: "manalii-8", title: "Parca & Guadaña · Reel Blackwork", style: "Blackwork", imageUrl: manaliiWork8, videoUrl: "/videos/manalii-reel-1.mp4" },
+  { id: "manalii-9", title: "Ankh Alado Dotwork · Reel", style: "Blackwork", imageUrl: manaliiWork9, videoUrl: "/videos/manalii-reel-2.mp4" },
   { id: "paul-reel", title: "Reel en Movimiento · Black & Grey Fusión", style: "Realismo", imageUrl: paulWork1, videoUrl: "/videos/paul-reel.mp4" },
   { id: "paul-coverup", title: "Cover-Up Samurái & Dragón (Antes y Después)", style: "Japonés", imageUrl: paulCoverup },
   { id: "paul-1", title: "Heartagram & Ojo Biomecánico", style: "Realismo", imageUrl: paulWork1 },
@@ -423,6 +429,9 @@ export const CAROUSEL_ARTISTS: ResidentArtistProfile[] = [
       "manalii-4",
       "manalii-5",
       "manalii-6",
+      "manalii-7",
+      "manalii-8",
+      "manalii-9",
     ],
     bio: `Soy Manalii y hago tatuajitos con amor. ♡
 
