@@ -181,7 +181,7 @@ export function StudioSections({
       {/* 1. PERFIL DEL ARTISTA ACTIVO (ELVIS SOSSA O RESIDENTE SELECCIONADO EN EL HERO) */}
       <section
         id="elvis"
-        className="scroll-mt-6 relative py-16 md:py-28"
+        className="scroll-mt-6 relative w-full overflow-x-clip py-16 md:py-28"
         style={{
           background:
             "radial-gradient(50% 60% at 85% 45%, oklch(0.42 0.16 24 / 22%) 0%, oklch(0.55 0.12 84 / 8%) 48%, transparent 74%)",
@@ -190,7 +190,7 @@ export function StudioSections({
         <div className="mx-auto max-w-[1440px] px-5 md:px-10">
           {currentArtist.isFounder ? (
             <div className="grid gap-10 md:grid-cols-12 md:items-center">
-              <Reveal className="md:col-span-7">
+              <Reveal className="min-w-0 md:col-span-7">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <div className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-4 py-1.5 text-[11px] font-bold tracking-[0.2em] text-gold-bright uppercase">
                     <Crown className="h-3.5 w-3.5 text-gold" />
@@ -297,7 +297,7 @@ export function StudioSections({
                 </div>
               </Reveal>
 
-              <Reveal delay={120} className="grid grid-cols-2 gap-3 sm:gap-4 md:col-span-5">
+              <Reveal delay={120} className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4 md:col-span-5">
                 <button
                   type="button"
                   onClick={() => setBookOpen(true)}
@@ -375,16 +375,16 @@ export function StudioSections({
                   <p className="text-xs font-semibold tracking-[0.18em] text-gold uppercase">
                     Contacto Directo del Estudio
                   </p>
-                  <p className="mt-1.5 text-lg font-semibold text-foreground sm:text-xl">
+                  <p className="mt-1.5 break-words text-lg font-semibold text-foreground sm:text-xl">
                     WhatsApp {STUDIO_INFO.whatsappDisplay}
                   </p>
-                  <p className="mt-1 text-xs text-muted-foreground">{STUDIO_INFO.email}</p>
+                  <p className="mt-1 break-all text-xs text-muted-foreground">{STUDIO_INFO.email}</p>
                 </div>
               </Reveal>
             </div>
           ) : (
             <div className="grid gap-10 md:grid-cols-12 md:items-center">
-              <div className="md:col-span-7">
+              <div className="min-w-0 md:col-span-7">
                 <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-[11px] font-bold tracking-[0.2em] text-primary uppercase">
                   <Users className="h-3.5 w-3.5 text-gold" />
                   {currentArtist.role}
@@ -452,7 +452,7 @@ export function StudioSections({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:col-span-5">
+              <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4 md:col-span-5">
                 <div className="pill-nav-glass border-gold-luxe min-w-0 overflow-hidden rounded-3xl p-4 sm:p-6">
                   <p
                     className="text-2xl font-extrabold text-primary sm:text-4xl"
@@ -500,7 +500,7 @@ export function StudioSections({
           {currentArtist.isFounder && (
             <div
               id="entrevista"
-              className="mt-16 rounded-[2rem] border border-gold/25 bg-gradient-to-br from-[#160b0c] via-[#0b0708] to-[#130a0b] p-6 sm:p-10 md:mt-20"
+              className="mt-16 w-full overflow-hidden rounded-[2rem] border border-gold/25 bg-gradient-to-br from-[#160b0c] via-[#0b0708] to-[#130a0b] p-5 sm:p-10 md:mt-20"
             >
               <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                 <div className="max-w-3xl">
@@ -602,7 +602,7 @@ export function StudioSections({
       {/* 2. CRONOLOGÍA DE TRAYECTORIA ESTILO CARRUSEL */}
       <section
         id="trayectoria"
-        className="scroll-mt-6 border-t border-border/60 py-20 md:py-28"
+        className="scroll-mt-6 w-full overflow-x-clip border-t border-border/60 py-20 md:py-28"
         style={{
           background:
             "radial-gradient(45% 50% at 15% 50%, oklch(0.45 0.18 24 / 16%) 0%, transparent 72%)",
@@ -649,7 +649,7 @@ export function StudioSections({
           </Reveal>
 
           {/* Year Selector Pills */}
-          <div className="mt-8 flex gap-2 overflow-x-auto pb-2">
+          <div className="mt-8 flex w-full max-w-full gap-2 overflow-x-auto pb-2">
             {ELVIS_CHRONOLOGY.map((item, idx) => (
               <button
                 key={item.period}
@@ -669,13 +669,13 @@ export function StudioSections({
           {/* Horizontal Carousel Track */}
           <div
             ref={timelineRef}
-            className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 scroll-smooth"
+            className="mt-6 flex w-full max-w-full snap-x snap-mandatory gap-4 overflow-x-auto pb-4 scroll-smooth sm:gap-5"
           >
             {ELVIS_CHRONOLOGY.map((item, idx) => (
               <div
                 key={item.period}
                 onClick={() => setActiveEra(idx)}
-                className={`tattoo-flank-card w-[85vw] max-w-[440px] shrink-0 snap-start rounded-3xl p-6 transition-all sm:w-[420px] sm:p-7 ${
+                className={`tattoo-flank-card w-[calc(100vw-3rem)] max-w-[420px] shrink-0 snap-start rounded-3xl p-5 transition-all sm:w-[420px] sm:p-7 ${
                   activeEra === idx ? "border-primary/60 ring-1 ring-gold/30" : ""
                 }`}
               >
@@ -715,7 +715,7 @@ export function StudioSections({
       </section>
 
       {/* 3. PALMARÉS INTERNACIONAL, JURADO & CONVENCIONES */}
-      <section id="premios" className="scroll-mt-6 border-t border-border/60 py-20 md:py-28">
+      <section id="premios" className="scroll-mt-6 w-full overflow-x-clip border-t border-border/60 py-20 md:py-28">
         <div className="mx-auto max-w-[1440px] px-5 md:px-10">
           <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
@@ -793,7 +793,7 @@ export function StudioSections({
       {/* 4. COCHABAMBA INK TATTOO STUDIO & EQUIPO */}
       <section
         id="estudio"
-        className="scroll-mt-6 border-t border-border/60 py-20 md:py-28"
+        className="scroll-mt-6 w-full overflow-x-clip border-t border-border/60 py-20 md:py-28"
         style={{
           background:
             "radial-gradient(50% 60% at 50% 30%, oklch(0.38 0.16 24 / 22%) 0%, transparent 72%)",
@@ -902,7 +902,7 @@ export function StudioSections({
       </section>
 
       {/* 5. PORTAFOLIO */}
-      <section id="portafolio" className="scroll-mt-6 border-t border-border/60 py-20 md:py-28">
+      <section id="portafolio" className="scroll-mt-6 w-full overflow-x-clip border-t border-border/60 py-20 md:py-28">
         <div className="mx-auto max-w-[1440px] px-5 md:px-10">
           <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
@@ -940,16 +940,16 @@ export function StudioSections({
           </Reveal>
 
           <div
-            className={`mt-10 grid grid-cols-2 gap-4 ${
+            className={`mt-10 grid grid-cols-2 gap-3 sm:gap-4 ${
               currentArtist.isFounder ? "sm:grid-cols-3 lg:grid-cols-5" : "sm:grid-cols-2 lg:grid-cols-3"
             }`}
           >
             {visibleWorks.map((work, index) => (
-              <Reveal key={work.id} delay={Math.min(index * 45, 280)}>
+              <Reveal key={work.id} delay={Math.min(index * 45, 280)} className="min-w-0">
                 <button
                   type="button"
                   onClick={() => setSelectedWork(work)}
-                  className="tattoo-flank-card group relative aspect-square w-full overflow-hidden rounded-3xl text-left focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none"
+                  className="tattoo-flank-card group relative aspect-square w-full overflow-hidden rounded-2xl text-left focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none sm:rounded-3xl"
                 >
                   {work.videoUrl ? (
                     <video
@@ -971,11 +971,13 @@ export function StudioSections({
                     />
                   )}
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/90 via-background/15 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-100" />
-                  <div className="absolute inset-x-3 bottom-3">
-                    <p className="text-[10px] font-semibold tracking-[0.18em] text-gold uppercase">
+                  <div className="absolute inset-x-2.5 bottom-2.5 sm:inset-x-3 sm:bottom-3">
+                    <p className="text-[9px] font-semibold tracking-[0.16em] text-gold uppercase sm:text-[10px] sm:tracking-[0.18em]">
                       {work.style}
                     </p>
-                    <p className="mt-0.5 text-sm font-medium text-foreground">{work.title}</p>
+                    <p className="mt-0.5 line-clamp-2 text-xs font-medium text-foreground sm:text-sm">
+                      {work.title}
+                    </p>
                   </div>
                 </button>
               </Reveal>
@@ -1008,7 +1010,7 @@ export function StudioSections({
       </section>
 
       {/* 6. SERVICIOS & PROCESO DEL ESTUDIO */}
-      <section id="servicios" className="scroll-mt-6 border-t border-border/60 py-20 md:py-28">
+      <section id="servicios" className="scroll-mt-6 w-full overflow-x-clip border-t border-border/60 py-20 md:py-28">
         <div className="mx-auto max-w-[1440px] px-5 md:px-10">
           <Reveal>
             <h2
@@ -1070,7 +1072,7 @@ export function StudioSections({
       {/* 7. STORE — PRÓXIMAMENTE */}
       <section
         id="store"
-        className="scroll-mt-6 border-t border-border/60 py-20 md:py-28"
+        className="scroll-mt-6 w-full overflow-x-clip border-t border-border/60 py-20 md:py-28"
         style={{
           background:
             "radial-gradient(45% 55% at 80% 50%, oklch(0.42 0.16 24 / 18%) 0%, transparent 72%)",
@@ -1139,7 +1141,7 @@ export function StudioSections({
       </section>
 
       {/* 8. PRECIOS / COTIZACIÓN */}
-      <section id="precios" className="scroll-mt-6 border-t border-border/60 py-24 md:min-h-[75vh] md:py-32">
+      <section id="precios" className="scroll-mt-6 w-full overflow-x-clip border-t border-border/60 py-24 md:min-h-[75vh] md:py-32">
         <div className="mx-auto max-w-[1440px] px-5 md:px-10">
           <Reveal className="max-w-2xl">
             <h2
@@ -1194,7 +1196,7 @@ export function StudioSections({
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-border/60 py-12">
+      <footer className="w-full overflow-x-clip border-t border-border/60 py-12">
         <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-6 px-5 lg:flex-row md:px-10">
           <BrandMark />
 
@@ -1260,17 +1262,17 @@ export function StudioSections({
           aria-modal="true"
           aria-label={selectedWork.title}
           onClick={() => setSelectedWork(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 p-5 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-background/90 p-4 backdrop-blur-md sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="animate-hero-rise border-gold-luxe relative w-full max-w-lg overflow-hidden rounded-3xl bg-card shadow-2xl"
+            className="animate-hero-rise border-gold-luxe relative my-auto flex max-h-[90dvh] w-full max-w-[min(calc(100vw-2rem),32rem)] flex-col overflow-hidden rounded-3xl bg-card shadow-2xl"
           >
             <button
               type="button"
               onClick={() => setSelectedWork(null)}
               aria-label="Cerrar vista previa"
-              className="pill-nav-glass absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full text-foreground hover:text-gold"
+              className="pill-nav-glass absolute top-3.5 right-3.5 z-10 flex h-10 w-10 items-center justify-center rounded-full text-foreground hover:text-gold sm:top-4 sm:right-4"
             >
               <X className="h-5 w-5" />
             </button>
@@ -1283,21 +1285,23 @@ export function StudioSections({
                 muted
                 playsInline
                 controls
-                className="aspect-square w-full bg-black object-cover"
+                className="aspect-square max-h-[60dvh] w-full bg-black object-cover"
               />
             ) : (
               <img
                 src={selectedWork.imageUrl}
                 alt={selectedWork.title}
-                className="aspect-square w-full object-cover"
+                className="aspect-square max-h-[60dvh] w-full object-cover"
               />
             )}
-            <div className="flex items-center justify-between gap-4 p-5">
-              <div>
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:flex-nowrap sm:gap-4 sm:p-5">
+              <div className="min-w-0 flex-1">
                 <p className="text-[11px] font-semibold tracking-[0.18em] text-gold uppercase">
                   {selectedWork.style}
                 </p>
-                <p className="text-lg font-bold text-foreground">{selectedWork.title}</p>
+                <p className="text-base font-bold break-words text-foreground sm:text-lg">
+                  {selectedWork.title}
+                </p>
               </div>
               <a
                 href={buildWhatsAppUrl(
@@ -1305,7 +1309,7 @@ export function StudioSections({
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cta-gold rounded-full px-5 py-2.5 text-xs font-bold tracking-[0.14em] uppercase"
+                className="cta-gold shrink-0 rounded-full px-5 py-2.5 text-xs font-bold tracking-[0.14em] uppercase"
               >
                 Cotizar
               </a>

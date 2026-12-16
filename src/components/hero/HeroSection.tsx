@@ -77,12 +77,12 @@ export function HeroSection({
       onMouseLeave={handleMouseLeave}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="hero-crimson-stage relative flex min-h-[600px] flex-col justify-between overflow-hidden sm:min-h-[760px] md:min-h-[840px] lg:min-h-[100svh]"
+      className="hero-crimson-stage relative flex min-h-[600px] w-full flex-col justify-between overflow-x-clip overflow-y-hidden sm:min-h-[760px] md:min-h-[840px] lg:min-h-[100svh]"
     >
       {/* Ambient breathing crimson + gold aura behind central portrait */}
       <div
         aria-hidden="true"
-        className="animate-aura pointer-events-none absolute top-[45%] left-1/2 h-[380px] w-[380px] rounded-full blur-[95px] sm:h-[480px] sm:w-[480px] md:h-[600px] md:w-[600px] md:blur-[115px]"
+        className="animate-aura pointer-events-none absolute top-[45%] left-1/2 h-[300px] w-[300px] rounded-full blur-[95px] sm:h-[480px] sm:w-[480px] md:h-[600px] md:w-[600px] md:blur-[115px]"
         style={{
           background:
             "radial-gradient(circle, oklch(0.55 0.24 25 / 58%) 0%, oklch(0.68 0.14 84 / 22%) 42%, transparent 72%)",
@@ -247,7 +247,7 @@ export function HeroSection({
           </p>
           <h1
             key={artist.name}
-            className="hero-wordmark animate-hero-rise text-[clamp(3.3rem,14.5vw,11.5rem)] leading-[0.86] font-normal tracking-[0.04em]"
+            className="hero-wordmark animate-hero-rise max-w-full break-words text-[clamp(2.75rem,13vw,11.5rem)] leading-[0.86] font-normal tracking-[0.04em]"
             style={{ animationDelay: "80ms" }}
           >
             {artist.name}

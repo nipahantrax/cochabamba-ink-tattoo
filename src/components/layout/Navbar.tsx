@@ -23,7 +23,7 @@ export function BrandMark() {
       <img
         src={STUDIO_LOGO_URL}
         alt="Logo Cochabamba Ink Tattoo Studio"
-        className="h-9 w-auto max-w-[150px] object-contain drop-shadow-[0_4px_16px_oklch(0.585_0.235_25/45%)] transition-transform duration-300 group-hover:scale-105 group-active:scale-95 sm:h-12 sm:max-w-none md:h-13"
+        className="h-9 w-auto max-w-[130px] object-contain drop-shadow-[0_4px_16px_oklch(0.585_0.235_25/45%)] transition-transform duration-300 group-hover:scale-105 group-active:scale-95 sm:h-12 sm:max-w-none md:h-13"
       />
     </a>
   );
@@ -60,7 +60,7 @@ export function Navbar() {
             href={bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="cta-crimson inline-flex items-center justify-center rounded-full px-6 py-3 text-xs font-bold tracking-[0.16em] uppercase md:px-8"
+            className="cta-crimson inline-flex items-center justify-center rounded-full px-5 py-2.5 text-[11px] font-bold tracking-[0.14em] uppercase sm:px-6 sm:py-3 sm:text-xs sm:tracking-[0.16em] md:px-8"
           >
             RESERVAR
           </a>

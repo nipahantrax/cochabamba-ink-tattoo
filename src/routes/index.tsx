@@ -44,7 +44,7 @@ function Index() {
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen w-full overflow-x-clip bg-background text-foreground">
       <HeroSection
         activeArtistIndex={activeArtistIndex}
         onPrevArtist={prevArtist}

@@ -175,7 +175,7 @@ export function DossierFlipbookModal({
       {/* Floating Open 3D Magazine (no outer card frame) */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative flex w-full max-w-[1160px] flex-1 items-center justify-center px-2 sm:px-12"
+        className="relative flex w-full max-w-[1160px] flex-1 items-center justify-center overflow-hidden px-2 sm:px-12"
       >
         <button
           type="button"
@@ -188,7 +188,7 @@ export function DossierFlipbookModal({
         </button>
 
         {/* Fanned Magazine Stack Shadow */}
-        <div className="relative flex h-[76vh] w-full max-w-[960px] items-center justify-center">
+        <div className="relative flex h-[76vh] w-full max-w-[960px] items-center justify-center overflow-hidden">
           {/* Fanned paper-thickness layers on left & right */}
           <div
             aria-hidden="true"

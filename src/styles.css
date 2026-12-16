@@ -171,6 +171,8 @@
   html {
     scroll-behavior: smooth;
     background-color: var(--color-background);
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   * {
@@ -181,7 +183,8 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    overflow-x: hidden;
+    max-width: 100%;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 }

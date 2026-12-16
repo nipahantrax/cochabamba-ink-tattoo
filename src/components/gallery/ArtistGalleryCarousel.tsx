@@ -82,7 +82,7 @@ export function ArtistGalleryCarousel({
   return (
     <div
       id="galeria-artista"
-      className="mt-14 border-t border-gold/20 pt-12 md:mt-20 md:pt-16"
+      className="mt-14 w-full min-w-0 overflow-x-clip border-t border-gold/20 pt-12 md:mt-20 md:pt-16"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -147,7 +147,7 @@ export function ArtistGalleryCarousel({
         {/* Ambient crimson + gold stage glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[300px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px]"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[260px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px] sm:h-[300px] sm:w-[420px]"
           style={{
             background:
               "radial-gradient(circle, oklch(0.54 0.24 25 / 38%) 0%, oklch(0.68 0.14 84 / 15%) 48%, transparent 74%)",
@@ -198,7 +198,7 @@ export function ArtistGalleryCarousel({
                     "transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease, filter 500ms ease",
                   filter: isCenter ? "brightness(1.04)" : "brightness(0.68) saturate(0.85)",
                 }}
-                className={`group absolute h-[300px] w-[235px] overflow-hidden rounded-3xl text-left focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none sm:h-[360px] sm:w-[290px] md:h-[410px] md:w-[330px] ${
+                className={`group absolute h-[300px] w-[68vw] max-w-[240px] overflow-hidden rounded-3xl text-left focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none sm:h-[360px] sm:w-[290px] sm:max-w-none md:h-[410px] md:w-[330px] ${
                   isCenter
                     ? "border-2 border-primary/85 ring-1 ring-gold/55 shadow-[0_24px_70px_rgba(0,0,0,0.92),0_0_40px_oklch(0.55_0.24_25/35%)]"
                     : "border border-white/15 shadow-[0_18px_45px_rgba(0,0,0,0.85)] hover:brightness-95"
@@ -264,8 +264,8 @@ export function ArtistGalleryCarousel({
       </div>
 
       {/* Filmstrip Thumbnails & Active Caption */}
-      <div className="mt-5 flex flex-col items-center justify-between gap-4 sm:flex-row">
-        <div className="flex max-w-full items-center gap-2 overflow-x-auto pb-1">
+      <div className="mt-5 flex w-full min-w-0 flex-col items-center justify-between gap-4 sm:flex-row">
+        <div className="flex w-full min-w-0 max-w-full items-center gap-2 overflow-x-auto pb-1 sm:w-auto sm:flex-1">
           {works.map((work, idx) => {
             const active = idx === safeIndex;
             return (
