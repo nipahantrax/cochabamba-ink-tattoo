@@ -94,9 +94,9 @@
   --primary-foreground: oklch(0.99 0.004 20);
   --crimson-bright: oklch(0.64 0.245 25);
   --crimson-deep: oklch(0.34 0.14 22);
-  --gold: oklch(0.79 0.14 84);
-  --gold-bright: oklch(0.88 0.125 88);
-  --gold-deep: oklch(0.56 0.115 76);
+  --gold: oklch(0.7665 0.1387 91.06);
+  --gold-bright: oklch(0.7665 0.1387 91.06);
+  --gold-deep: oklch(0.62 0.125 89);
   --surface-glass: oklch(0.18 0.02 18 / 55%);
   --secondary: oklch(0.2 0.024 18);
   --secondary-foreground: oklch(0.95 0.008 20);
@@ -137,9 +137,9 @@
   --primary-foreground: oklch(0.99 0.004 20);
   --crimson-bright: oklch(0.64 0.245 25);
   --crimson-deep: oklch(0.34 0.14 22);
-  --gold: oklch(0.79 0.14 84);
-  --gold-bright: oklch(0.88 0.125 88);
-  --gold-deep: oklch(0.56 0.115 76);
+  --gold: oklch(0.7665 0.1387 91.06);
+  --gold-bright: oklch(0.7665 0.1387 91.06);
+  --gold-deep: oklch(0.62 0.125 89);
   --surface-glass: oklch(0.18 0.02 18 / 55%);
   --secondary: oklch(0.2 0.024 18);
   --secondary-foreground: oklch(0.95 0.008 20);
@@ -201,7 +201,7 @@
 .hero-crimson-stage {
   background:
     radial-gradient(46% 52% at 50% 42%, oklch(0.46 0.21 24 / 52%) 0%, oklch(0.24 0.11 22 / 24%) 42%, transparent 74%),
-    radial-gradient(36% 28% at 50% 22%, oklch(0.58 0.13 84 / 16%) 0%, transparent 70%),
+    radial-gradient(36% 28% at 50% 22%, oklch(0.7665 0.1387 91.06 / 16%) 0%, transparent 70%),
     radial-gradient(34% 34% at 14% 24%, oklch(0.32 0.12 22 / 20%) 0%, transparent 72%),
     var(--background);
 }
@@ -216,26 +216,26 @@
 }
 
 .text-gold-gradient {
-  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 52%, var(--gold-deep) 100%);
+  background: linear-gradient(135deg, oklch(0.84 0.135 91.06) 0%, var(--gold) 50%, var(--gold-deep) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .border-gold-luxe {
-  border: 1px solid oklch(0.79 0.14 84 / 28%);
+  border: 1px solid oklch(0.7665 0.1387 91.06 / 32%);
 }
 
 .cta-gold {
-  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 55%, var(--gold-deep) 100%);
+  background: linear-gradient(135deg, oklch(0.84 0.135 91.06) 0%, var(--gold) 50%, var(--gold-deep) 100%);
   color: oklch(0.11 0.014 18);
-  box-shadow: 0 10px 28px -8px oklch(0.79 0.14 84 / 45%);
+  box-shadow: 0 10px 28px -8px oklch(0.7665 0.1387 91.06 / 45%);
   transition: transform 220ms var(--ease-emil), box-shadow 220ms var(--ease-emil), filter 220ms var(--ease-emil);
 }
 
 .cta-gold:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 34px -6px oklch(0.79 0.14 84 / 68%);
+  box-shadow: 0 14px 34px -6px oklch(0.7665 0.1387 91.06 / 68%);
   filter: brightness(1.06);
 }
 

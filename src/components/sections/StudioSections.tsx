@@ -184,7 +184,7 @@ export function StudioSections({
         className="scroll-mt-6 relative w-full overflow-x-clip py-16 md:py-28"
         style={{
           background:
-            "radial-gradient(50% 60% at 85% 45%, oklch(0.42 0.16 24 / 22%) 0%, oklch(0.55 0.12 84 / 8%) 48%, transparent 74%)",
+            "radial-gradient(50% 60% at 85% 45%, oklch(0.42 0.16 24 / 22%) 0%, oklch(0.7665 0.1387 91.06 / 8%) 48%, transparent 74%)",
         }}
       >
         <div className="mx-auto max-w-[1440px] px-5 md:px-10">
@@ -742,7 +742,7 @@ export function StudioSections({
                   onClick={() => setActiveRecognition(tab)}
                   className={`rounded-full px-4 py-2 text-xs font-semibold tracking-[0.14em] uppercase transition-all duration-200 ${
                     activeRecognition === tab
-                      ? "bg-gold text-background shadow-[0_6px_20px_oklch(0.79_0.14_84/40%)]"
+                      ? "bg-gold text-background shadow-[0_6px_20px_oklch(0.7665_0.1387_91.06/40%)]"
                       : "pill-nav-glass text-foreground/80 hover:border-gold/50 hover:text-gold"
                   }`}
                 >
