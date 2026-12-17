@@ -85,7 +85,7 @@ export function HeroSection({
         className="animate-aura pointer-events-none absolute top-[45%] left-1/2 h-[300px] w-[300px] rounded-full blur-[95px] sm:h-[480px] sm:w-[480px] md:h-[600px] md:w-[600px] md:blur-[115px]"
         style={{
           background:
-            "radial-gradient(circle, oklch(0.55 0.24 25 / 58%) 0%, oklch(0.7665 0.1387 91.06 / 20%) 42%, transparent 72%)",
+            "radial-gradient(circle, oklch(0.55 0.24 25 / 58%) 0%, rgb(212 175 55 / 18%) 42%, transparent 72%)",
         }}
       />
 

@@ -184,7 +184,7 @@ export function StudioSections({
         className="scroll-mt-6 relative w-full overflow-x-clip py-16 md:py-28"
         style={{
           background:
-            "radial-gradient(50% 60% at 85% 45%, oklch(0.42 0.16 24 / 22%) 0%, oklch(0.7665 0.1387 91.06 / 8%) 48%, transparent 74%)",
+            "radial-gradient(50% 60% at 85% 45%, oklch(0.42 0.16 24 / 22%) 0%, rgb(212 175 55 / 8%) 48%, transparent 74%)",
         }}
       >
         <div className="mx-auto max-w-[1440px] px-5 md:px-10">
@@ -192,7 +192,7 @@ export function StudioSections({
             <div className="grid gap-10 md:grid-cols-12 md:items-center">
               <Reveal className="min-w-0 md:col-span-7">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-4 py-1.5 text-[11px] font-bold tracking-[0.2em] text-gold-bright uppercase">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-black/55 px-4 py-1.5 text-[11px] font-semibold tracking-[0.2em] text-gold uppercase">
                     <Crown className="h-3.5 w-3.5 text-gold" />
                     Artista Principal & Fundador
                   </div>
@@ -235,22 +235,15 @@ export function StudioSections({
                   </div>
                 </div>
 
-                <div className="mt-6 max-w-2xl space-y-3 text-base leading-relaxed text-muted-foreground">
+                <div className="mt-6 max-w-2xl space-y-4 text-sm leading-relaxed font-normal text-foreground/85 sm:text-base">
                   <p>
-                    <strong className="text-foreground">Artista innato</strong> y referente del{" "}
-                    <strong className="text-gold-bright">tatuaje estilo libre boliviano</strong>,
-                    definido en una palabra: <strong className="text-primary">Evolución</strong>.
-                    Pasó del trabajo en la construcción a fundar{" "}
-                    <strong className="text-gold-bright">{STUDIO_INFO.name}</strong>, formarse en
-                    Buenos Aires junto a{" "}
-                    <strong className="text-foreground">
-                      Guillermo Caldentey (Canserbero Tattoo Supply)
-                    </strong>{" "}
-                    en arte y mecánica de máquinas, y liderar el{" "}
-                    <strong className="text-foreground">Cochabamba Tattoo Fest</strong> y el
-                    Panamericano de Tatuajes.
+                    Artista innato y referente del tatuaje estilo libre boliviano, definido en una
+                    palabra: Evolución. Pasó del trabajo en la construcción a fundar{" "}
+                    {STUDIO_INFO.name}, formarse en Buenos Aires junto a Guillermo Caldentey
+                    (Canserbero Tattoo Supply) en arte y mecánica de máquinas, y liderar el
+                    Cochabamba Tattoo Fest y el Panamericano de Tatuajes.
                   </p>
-                  <p className="text-sm text-foreground/85 italic">
+                  <p className="border-l-2 border-gold pl-4 text-sm leading-relaxed text-foreground/90">
                     “{ELVIS_INTERVIEW.leadQuote}”
                   </p>
                 </div>
@@ -323,7 +316,7 @@ export function StudioSections({
                       </p>
                     </div>
                   </div>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold transition-colors group-hover:bg-gold group-hover:text-background">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/45 bg-black/55 text-gold transition-colors group-hover:bg-gold group-hover:text-background">
                     <BookOpen className="h-4 w-4" />
                   </span>
                 </button>
@@ -411,20 +404,9 @@ export function StudioSections({
                   </div>
                 </div>
 
-                <div className="mt-6 max-w-2xl space-y-3.5 text-base leading-relaxed text-muted-foreground">
-                  {currentArtist.bio.split("\n\n").map((paragraph, idx, arr) => (
-                    <p
-                      key={idx}
-                      className={
-                        arr.length > 1 && idx === 0
-                          ? "text-lg font-semibold text-foreground"
-                          : arr.length > 1 && idx === arr.length - 1
-                            ? "font-medium text-gold-bright italic"
-                            : undefined
-                      }
-                    >
-                      {paragraph}
-                    </p>
+                <div className="mt-6 max-w-2xl space-y-3.5 text-sm leading-relaxed font-normal text-foreground/85 sm:text-base">
+                  {currentArtist.bio.split("\n\n").map((paragraph, idx) => (
+                    <p key={idx}>{paragraph}</p>
                   ))}
                 </div>
 
@@ -504,7 +486,7 @@ export function StudioSections({
             >
               <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                 <div className="max-w-3xl">
-                  <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-3.5 py-1 text-[11px] font-bold tracking-[0.2em] text-gold-bright uppercase">
+                  <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-gold/45 bg-black/55 px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-gold uppercase">
                     <Sparkles className="h-3.5 w-3.5 text-primary" />
                     {ELVIS_INTERVIEW.publication} · {ELVIS_INTERVIEW.date}
                   </div>
@@ -742,7 +724,7 @@ export function StudioSections({
                   onClick={() => setActiveRecognition(tab)}
                   className={`rounded-full px-4 py-2 text-xs font-semibold tracking-[0.14em] uppercase transition-all duration-200 ${
                     activeRecognition === tab
-                      ? "bg-gold text-background shadow-[0_6px_20px_oklch(0.7665_0.1387_91.06/40%)]"
+                      ? "bg-gold text-background shadow-[0_6px_20px_rgb(212_175_55/40%)]"
                       : "pill-nav-glass text-foreground/80 hover:border-gold/50 hover:text-gold"
                   }`}
                 >
@@ -764,7 +746,7 @@ export function StudioSections({
                         {rec.category === "Organizador" && <Award className="h-4 w-4 text-gold" />}
                         {rec.category}
                       </span>
-                      <span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-0.5 text-xs font-bold text-gold-bright">
+                      <span className="rounded-full border border-gold/45 bg-black/55 px-2.5 py-0.5 text-xs font-semibold text-gold">
                         {rec.year}
                       </span>
                     </div>
@@ -822,11 +804,11 @@ export function StudioSections({
                 Cochabamba <span className="text-primary">Ink</span>{" "}
                 <span className="text-foreground">Studio</span>
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Fundado en agosto de 2017 en <strong className="text-foreground">{STUDIO_INFO.address}</strong>,
-                Cochabamba Ink reúne bajo la dirección de <strong className="text-gold-bright">Elvis Sossa</strong>{" "}
-                a un equipo multidisciplinario de artistas residentes e invitados. Cada proyecto se
-                diseña a medida bajo protocolos hospitalarios de bioseguridad y pigmentos certificados.
+              <p className="mt-4 text-sm leading-relaxed font-normal text-foreground/85 sm:text-base">
+                Fundado en agosto de 2017 en {STUDIO_INFO.address}, Cochabamba Ink reúne bajo la
+                dirección de Elvis Sossa a un equipo multidisciplinario de artistas residentes e
+                invitados. Cada proyecto se diseña a medida bajo protocolos hospitalarios de
+                bioseguridad y pigmentos certificados.
               </p>
 
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -1082,7 +1064,7 @@ export function StudioSections({
         <div className="mx-auto max-w-[1440px] px-5 md:px-10">
           <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-[11px] font-bold tracking-[0.22em] text-gold-bright uppercase">
+              <div className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-black/55 px-4 py-1.5 text-[11px] font-semibold tracking-[0.22em] text-gold uppercase">
                 <ShoppingBag className="h-3.5 w-3.5 text-gold" />
                 Próximamente
               </div>

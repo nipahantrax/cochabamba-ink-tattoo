@@ -150,7 +150,7 @@ export function ArtistGalleryCarousel({
           className="pointer-events-none absolute top-1/2 left-1/2 h-[260px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[90px] sm:h-[300px] sm:w-[420px]"
           style={{
             background:
-              "radial-gradient(circle, oklch(0.54 0.24 25 / 38%) 0%, oklch(0.7665 0.1387 91.06 / 15%) 48%, transparent 74%)",
+              "radial-gradient(circle, oklch(0.54 0.24 25 / 38%) 0%, rgb(212 175 55 / 15%) 48%, transparent 74%)",
           }}
         />
 
