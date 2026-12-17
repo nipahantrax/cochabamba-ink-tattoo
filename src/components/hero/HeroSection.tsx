@@ -67,7 +67,7 @@ export function HeroSection({
   }
 
   const whatsappUrl = buildWhatsAppUrl(
-    "Hola Cochabamba Ink, vi el portafolio de Elvis Sossa y quiero agendar un tatuaje.",
+    `Hola Cochabamba Ink, vi el portafolio de ${artist.name} y quiero agendar un tatuaje.`,
   );
 
   return (
@@ -130,15 +130,16 @@ export function HeroSection({
               <a
                 key={`${work.id}-${idx}`}
                 href="#portafolio"
-                className="tattoo-flank-card group relative h-[230px] w-[180px] shrink-0 overflow-hidden rounded-2xl sm:h-[275px] sm:w-[220px] sm:rounded-3xl md:h-[305px] md:w-[245px] lg:h-[345px] lg:w-[275px]"
+                className="tattoo-flank-card group relative flex h-[230px] w-[180px] shrink-0 flex-col overflow-hidden rounded-2xl bg-[#0b0607] sm:h-[275px] sm:w-[220px] sm:rounded-3xl md:h-[305px] md:w-[245px] lg:h-[345px] lg:w-[275px]"
               >
-                <img
-                  src={work.imageUrl}
-                  alt={`${work.title} — ${work.style}`}
-                  className="h-full w-full object-cover opacity-75 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-95"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-background/15 to-background/30" />
-                <div className="pointer-events-none absolute inset-x-3 bottom-3">
+                <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden p-1.5">
+                  <img
+                    src={work.imageUrl}
+                    alt={`${work.title} — ${work.style}`}
+                    className="h-full w-full object-contain opacity-80 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
+                  />
+                </div>
+                <div className="shrink-0 border-t border-white/10 bg-background/85 px-3 py-2 backdrop-blur-sm">
                   <p className="text-[9px] font-semibold tracking-[0.16em] text-primary uppercase sm:text-[10px]">
                     {work.style}
                   </p>
@@ -241,13 +242,13 @@ export function HeroSection({
         </aside>
 
         {/* Monumental Tattoo-Style Blackletter Wordmark */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-10 z-30 w-full px-3 pb-1 text-center select-none sm:bottom-6 md:bottom-2 md:pb-2">
-          <p className="mb-1 text-[9px] font-bold tracking-[0.26em] text-gold-bright uppercase drop-shadow sm:text-xs sm:tracking-[0.34em]">
+        <div className="pointer-events-none absolute inset-x-0 bottom-10 z-30 w-full px-4 pb-1 text-center select-none sm:bottom-6 sm:px-6 md:bottom-2 md:pb-2">
+          <p className="mb-1 text-[9px] font-bold tracking-[0.24em] text-gold-bright uppercase drop-shadow sm:text-xs sm:tracking-[0.34em]">
             {artist.heroEyebrow}
           </p>
           <h1
             key={artist.name}
-            className="hero-wordmark animate-hero-rise max-w-full break-words text-[clamp(2.75rem,13vw,11.5rem)] leading-[0.86] font-normal tracking-[0.04em]"
+            className="hero-wordmark animate-hero-rise max-w-full break-words text-[clamp(2.5rem,11.8vw,11.2rem)] leading-[0.88] font-normal tracking-[0.04em] text-white"
             style={{ animationDelay: "80ms" }}
           >
             {artist.name}

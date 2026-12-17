@@ -97,7 +97,7 @@ export function ArtistGalleryCarousel({
             className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-4xl"
             style={{ fontFamily: "var(--font-heading)" }}
           >
-            Galería de <span className="text-primary">{artistName}</span>
+            Galería de <span className="text-white">{artistName}</span>
           </h3>
           <p className="mt-1.5 text-xs text-muted-foreground sm:text-sm">
             Desliza o haz clic en cada pieza para explorar sus tatuajes reales en vista panorámica.
@@ -141,7 +141,7 @@ export function ArtistGalleryCarousel({
       <div
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative mt-8 h-[370px] w-full overflow-hidden rounded-[2rem] border border-gold/20 bg-gradient-to-b from-[#130a0b] via-[#090607] to-[#110809] sm:h-[440px] md:h-[500px]"
+        className="relative mt-8 h-[395px] w-full overflow-hidden rounded-[2rem] border border-gold/20 bg-gradient-to-b from-[#130a0b] via-[#090607] to-[#110809] sm:h-[470px] md:h-[520px]"
         style={{ perspective: "1300px" }}
       >
         {/* Ambient crimson + gold stage glow */}
@@ -198,46 +198,48 @@ export function ArtistGalleryCarousel({
                     "transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms ease, filter 500ms ease",
                   filter: isCenter ? "brightness(1.04)" : "brightness(0.68) saturate(0.85)",
                 }}
-                className={`group absolute h-[300px] w-[68vw] max-w-[240px] overflow-hidden rounded-3xl text-left focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none sm:h-[360px] sm:w-[290px] sm:max-w-none md:h-[410px] md:w-[330px] ${
+                className={`group absolute flex h-[335px] w-[66vw] max-w-[235px] flex-col overflow-hidden rounded-3xl bg-[#0d0708] text-left focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none sm:h-[400px] sm:w-[295px] sm:max-w-none md:h-[445px] md:w-[340px] ${
                   isCenter
                     ? "border-2 border-primary/85 ring-1 ring-gold/55 shadow-[0_24px_70px_rgba(0,0,0,0.92),0_0_40px_oklch(0.55_0.24_25/35%)]"
                     : "border border-white/15 shadow-[0_18px_45px_rgba(0,0,0,0.85)] hover:brightness-95"
                 }`}
               >
-                {work.videoUrl ? (
-                  <video
-                    src={work.videoUrl}
-                    poster={work.imageUrl}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                ) : (
-                  <img
-                    src={work.imageUrl}
-                    alt={`${work.title} — ${artistName} · ${STUDIO_INFO.name}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                )}
+                <div className="relative flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden bg-gradient-to-b from-[#140a0b] via-[#090607] to-[#0f0809] p-1.5 sm:p-2">
+                  {work.videoUrl ? (
+                    <video
+                      src={work.videoUrl}
+                      poster={work.imageUrl}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <img
+                      src={work.imageUrl}
+                      alt={`${work.title} — ${artistName} · ${STUDIO_INFO.name}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  )}
 
-                {/* Bottom info overlay */}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                  {isCenter && (
+                    <span className="absolute top-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-gold/45 bg-black/70 text-gold backdrop-blur-md transition-transform duration-300 group-hover:scale-110 sm:top-3.5 sm:right-3.5 sm:h-9 sm:w-9">
+                      <Expand className="h-4 w-4" />
+                    </span>
+                  )}
+                </div>
 
-                {isCenter && (
-                  <span className="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full border border-gold/45 bg-black/65 text-gold backdrop-blur-md transition-transform duration-300 group-hover:scale-110">
-                    <Expand className="h-4 w-4" />
-                  </span>
-                )}
-
-                <div className="absolute inset-x-4 bottom-4">
-                  <span className="inline-block rounded-full border border-gold/35 bg-black/60 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.2em] text-gold uppercase backdrop-blur-sm">
+                {/* Clean bottom footer strip so caption never covers artwork */}
+                <div className="shrink-0 border-t border-white/10 bg-[#0d0708]/95 px-3.5 py-2.5 sm:px-4 sm:py-3">
+                  <span className="inline-block rounded-full border border-gold/35 bg-black/60 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.2em] text-gold uppercase">
                     {work.style}
                   </span>
-                  <p className="mt-1.5 text-sm font-bold text-white sm:text-base">{work.title}</p>
+                  <p className="mt-1 line-clamp-2 text-xs font-bold leading-snug text-white sm:text-sm">
+                    {work.title}
+                  </p>
                 </div>
               </button>
             );
@@ -265,7 +267,7 @@ export function ArtistGalleryCarousel({
 
       {/* Filmstrip Thumbnails & Active Caption */}
       <div className="mt-5 flex w-full min-w-0 flex-col items-center justify-between gap-4 sm:flex-row">
-        <div className="flex w-full min-w-0 max-w-full items-center gap-2 overflow-x-auto pb-1 sm:w-auto sm:flex-1">
+        <div className="no-scrollbar flex w-full min-w-0 max-w-full items-center gap-2 overflow-x-auto pb-1 sm:w-auto sm:flex-1">
           {works.map((work, idx) => {
             const active = idx === safeIndex;
             return (
@@ -284,7 +286,7 @@ export function ArtistGalleryCarousel({
                   src={work.imageUrl}
                   alt={work.title}
                   loading="lazy"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full bg-[#0c0708] object-contain p-0.5"
                 />
               </button>
             );

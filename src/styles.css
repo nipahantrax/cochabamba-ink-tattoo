@@ -189,6 +189,15 @@
   }
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .hero-crimson-stage {
   background:
     radial-gradient(46% 52% at 50% 42%, oklch(0.46 0.21 24 / 52%) 0%, oklch(0.24 0.11 22 / 24%) 42%, transparent 74%),
@@ -199,13 +208,11 @@
 
 .hero-wordmark {
   font-family: var(--font-display);
-  background: linear-gradient(180deg, oklch(0.99 0.004 20) 0%, oklch(0.99 0.004 20) 28%, oklch(0.60 0.25 25) 44%, oklch(0.44 0.21 22) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-stroke: 1.8px oklch(0.82 0.14 85 / 92%);
-  paint-order: stroke fill;
-  filter: drop-shadow(0 12px 32px oklch(0.06 0.015 18 / 95%));
+  color: #ffffff;
+  text-shadow:
+    0 4px 18px oklch(0.05 0.015 18 / 95%),
+    0 0 28px oklch(0.55 0.24 25 / 45%);
+  filter: drop-shadow(0 12px 28px oklch(0.04 0.01 18 / 95%));
 }
 
 .text-gold-gradient {

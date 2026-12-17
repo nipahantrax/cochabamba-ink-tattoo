@@ -91,7 +91,7 @@ function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -36px 0px" },
+      { threshold: 0.02, rootMargin: "0px 0px -8px 0px" },
     );
 
     observer.observe(el);
@@ -224,10 +224,10 @@ export function StudioSections({
                   </div>
                   <div className="min-w-0">
                     <h2
-                      className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl"
+                      className="text-3xl font-bold tracking-tight text-white sm:text-5xl"
                       style={{ fontFamily: "var(--font-heading)" }}
                     >
-                      Elvis <span className="text-primary">Sossa</span>
+                      Elvis Sossa
                     </h2>
                     <p className="mt-1 text-xs font-semibold tracking-[0.18em] text-gold uppercase sm:text-sm">
                       {STUDIO_INFO.fullName} · Artista Innato
@@ -400,7 +400,7 @@ export function StudioSections({
                   </div>
                   <div className="min-w-0">
                     <h2
-                      className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl"
+                      className="text-3xl font-bold tracking-tight text-white sm:text-5xl"
                       style={{ fontFamily: "var(--font-heading)" }}
                     >
                       {currentArtist.name}
@@ -649,7 +649,7 @@ export function StudioSections({
           </Reveal>
 
           {/* Year Selector Pills */}
-          <div className="mt-8 flex w-full max-w-full gap-2 overflow-x-auto pb-2">
+          <div className="no-scrollbar mt-8 flex w-full max-w-full gap-2 overflow-x-auto pb-2">
             {ELVIS_CHRONOLOGY.map((item, idx) => (
               <button
                 key={item.period}
@@ -870,7 +870,7 @@ export function StudioSections({
                       {member.role}
                     </p>
                     <h3
-                      className="mt-3 text-2xl font-bold text-foreground"
+                      className="mt-3 text-2xl font-bold text-white"
                       style={{ fontFamily: "var(--font-heading)" }}
                     >
                       {member.name}
@@ -910,7 +910,7 @@ export function StudioSections({
                 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
-                Portafolio de <span className="text-primary">{currentArtist.name}</span>
+                Portafolio de <span className="text-white">{currentArtist.name}</span>
               </h2>
               <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
                 {currentArtist.isFounder
@@ -941,41 +941,42 @@ export function StudioSections({
 
           <div
             className={`mt-10 grid grid-cols-2 gap-3 sm:gap-4 ${
-              currentArtist.isFounder ? "sm:grid-cols-3 lg:grid-cols-5" : "sm:grid-cols-2 lg:grid-cols-3"
+              currentArtist.isFounder ? "sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5" : "sm:grid-cols-2 lg:grid-cols-3"
             }`}
           >
             {visibleWorks.map((work, index) => (
-              <Reveal key={work.id} delay={Math.min(index * 45, 280)} className="min-w-0">
+              <Reveal key={work.id} delay={Math.min(index * 45, 280)} className="h-full min-w-0">
                 <button
                   type="button"
                   onClick={() => setSelectedWork(work)}
-                  className="tattoo-flank-card group relative aspect-square w-full overflow-hidden rounded-2xl text-left focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none sm:rounded-3xl"
+                  className="tattoo-flank-card group flex h-full w-full flex-col overflow-hidden rounded-2xl bg-[#100809] text-left focus-visible:ring-2 focus-visible:ring-gold focus-visible:outline-none sm:rounded-3xl"
                 >
-                  {work.videoUrl ? (
-                    <video
-                      src={work.videoUrl}
-                      poster={work.imageUrl}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  ) : (
-                    <img
-                      src={work.imageUrl}
-                      alt={`${work.title} — ${STUDIO_INFO.name}`}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  )}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/90 via-background/15 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-100" />
-                  <div className="absolute inset-x-2.5 bottom-2.5 sm:inset-x-3 sm:bottom-3">
+                  <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden bg-gradient-to-b from-[#160b0c] via-[#0a0607] to-[#0e0708] p-1.5 sm:p-2">
+                    {work.videoUrl ? (
+                      <video
+                        src={work.videoUrl}
+                        poster={work.imageUrl}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <img
+                        src={work.imageUrl}
+                        alt={`${work.title} — ${STUDIO_INFO.name}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col justify-between border-t border-white/10 bg-[#100809] px-3 py-2.5 sm:px-4 sm:py-3">
                     <p className="text-[9px] font-semibold tracking-[0.16em] text-gold uppercase sm:text-[10px] sm:tracking-[0.18em]">
                       {work.style}
                     </p>
-                    <p className="mt-0.5 line-clamp-2 text-xs font-medium text-foreground sm:text-sm">
+                    <p className="mt-1 line-clamp-2 text-xs font-medium leading-snug text-foreground sm:text-sm">
                       {work.title}
                     </p>
                   </div>
@@ -1266,7 +1267,7 @@ export function StudioSections({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="animate-hero-rise border-gold-luxe relative my-auto flex max-h-[90dvh] w-full max-w-[min(calc(100vw-2rem),32rem)] flex-col overflow-hidden rounded-3xl bg-card shadow-2xl"
+            className="animate-hero-rise border-gold-luxe relative my-auto flex max-h-[92dvh] w-full max-w-[min(calc(100vw-1.5rem),40rem)] flex-col overflow-hidden rounded-3xl bg-card shadow-2xl"
           >
             <button
               type="button"
@@ -1276,24 +1277,26 @@ export function StudioSections({
             >
               <X className="h-5 w-5" />
             </button>
-            {selectedWork.videoUrl ? (
-              <video
-                src={selectedWork.videoUrl}
-                poster={selectedWork.imageUrl}
-                autoPlay
-                loop
-                muted
-                playsInline
-                controls
-                className="aspect-square max-h-[60dvh] w-full bg-black object-cover"
-              />
-            ) : (
-              <img
-                src={selectedWork.imageUrl}
-                alt={selectedWork.title}
-                className="aspect-square max-h-[60dvh] w-full object-cover"
-              />
-            )}
+            <div className="flex max-h-[70dvh] w-full items-center justify-center overflow-hidden bg-[#080506] p-2 sm:p-3">
+              {selectedWork.videoUrl ? (
+                <video
+                  src={selectedWork.videoUrl}
+                  poster={selectedWork.imageUrl}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
+                  className="max-h-[66dvh] w-full object-contain"
+                />
+              ) : (
+                <img
+                  src={selectedWork.imageUrl}
+                  alt={selectedWork.title}
+                  className="max-h-[66dvh] w-full object-contain"
+                />
+              )}
+            </div>
             <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:flex-nowrap sm:gap-4 sm:p-5">
               <div className="min-w-0 flex-1">
                 <p className="text-[11px] font-semibold tracking-[0.18em] text-gold uppercase">

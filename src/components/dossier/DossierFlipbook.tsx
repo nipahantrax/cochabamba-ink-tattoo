@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { PageFlip } from "page-flip";
+import type { PageFlip } from "page-flip";
 import { ChevronLeft, ChevronRight, Crown, Volume2, VolumeX, X } from "lucide-react";
 import {
   DOSSIER_CHAPTERS,
@@ -65,46 +65,59 @@ export function DossierFlipbookModal({
 
     const el = containerRef.current;
     const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-
-    const pf = new PageFlip(el, {
-      width: 420,
-      height: 590,
-      size: "stretch",
-      minWidth: 220,
-      maxWidth: 520,
-      minHeight: 310,
-      maxHeight: 740,
-      showCover: false,
-      startPage: 0,
-      maxShadowOpacity: 0.85,
-      mobileScrollSupport: false,
-      usePortrait: isMobile,
-      flippingTime: 900,
-      drawShadow: true,
-      autoSize: true,
-    });
-
-    const pageNodes = el.querySelectorAll<HTMLElement>(".magazine-leaf");
-    pf.loadFromHTML(pageNodes);
-
-    pf.on("flip", (e) => {
-      const next = typeof e.data === "number" ? e.data : 0;
-      setPageIndex(next);
-      if (soundOn) playPaperFlipSound();
-    });
-
-    flipRef.current = pf;
+    let cancelled = false;
+    let pfInstance: PageFlip | null = null;
 
     function onKeyDown(ev: KeyboardEvent) {
       if (ev.key === "Escape") onClose();
-      if (ev.key === "ArrowRight") pf.flipNext();
-      if (ev.key === "ArrowLeft") pf.flipPrev();
+      if (ev.key === "ArrowRight") pfInstance?.flipNext();
+      if (ev.key === "ArrowLeft") pfInstance?.flipPrev();
     }
+
     window.addEventListener("keydown", onKeyDown);
 
+    void import("page-flip").then((mod) => {
+      if (cancelled || !el) return;
+      const PageFlipClass =
+        mod.PageFlip ??
+        (mod as unknown as { default?: { PageFlip?: typeof PageFlip } }).default?.PageFlip;
+      if (!PageFlipClass) return;
+
+      const pf = new PageFlipClass(el, {
+        width: 420,
+        height: 590,
+        size: "stretch",
+        minWidth: 220,
+        maxWidth: 520,
+        minHeight: 310,
+        maxHeight: 740,
+        showCover: false,
+        startPage: 0,
+        maxShadowOpacity: 0.85,
+        mobileScrollSupport: false,
+        usePortrait: isMobile,
+        flippingTime: 900,
+        drawShadow: true,
+        autoSize: true,
+      });
+
+      const pageNodes = el.querySelectorAll<HTMLElement>(".magazine-leaf");
+      pf.loadFromHTML(pageNodes);
+
+      pf.on("flip", (e) => {
+        const next = typeof e.data === "number" ? e.data : 0;
+        setPageIndex(next);
+        if (soundOn) playPaperFlipSound();
+      });
+
+      pfInstance = pf;
+      flipRef.current = pf;
+    });
+
     return () => {
+      cancelled = true;
       window.removeEventListener("keydown", onKeyDown);
-      pf.destroy();
+      pfInstance?.destroy();
       flipRef.current = null;
     };
   }, [open]);
@@ -129,7 +142,7 @@ export function DossierFlipbookModal({
         onClick={(e) => e.stopPropagation()}
         className="flex w-full max-w-[1200px] items-center justify-between gap-3"
       >
-        <div className="flex items-center gap-1.5 overflow-x-auto py-1">
+        <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-1">
           {DOSSIER_CHAPTERS.map((chap) => {
             const active = currentPage.chapter === chap.id;
             return (
@@ -226,7 +239,7 @@ export function DossierFlipbookModal({
                           <span>N.º 01 · 2004–2024</span>
                         </div>
                         <p
-                          className="mt-2 text-2xl font-extrabold tracking-[0.18em] text-white uppercase sm:text-3xl"
+                          className="mt-2 text-lg font-extrabold tracking-[0.12em] text-white uppercase sm:text-xl md:text-2xl"
                           style={{ fontFamily: "var(--font-heading)" }}
                         >
                           COCHABAMBA <span className="text-primary">INK</span>
