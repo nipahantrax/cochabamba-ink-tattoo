@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Crown,
+  Expand,
   Facebook,
   Gavel,
   GraduationCap,
@@ -18,7 +19,6 @@ import {
   Sparkles,
   Trophy,
   Users,
-  X,
 } from "lucide-react";
 import {
   buildWhatsAppUrl,
@@ -42,6 +42,7 @@ import {
 } from "@/data/elvis-sossa";
 import { BrandMark } from "@/components/layout/Navbar";
 import { ArtistGalleryCarousel } from "@/components/gallery/ArtistGalleryCarousel";
+import { PortfolioLightbox } from "@/components/gallery/PortfolioLightbox";
 import { DossierFlipbookModal } from "@/components/dossier/DossierFlipbook";
 
 const STYLES = [
@@ -942,7 +943,7 @@ export function StudioSections({
                         loop
                         muted
                         playsInline
-                        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="h-full w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                       />
                     ) : (
                       <img
@@ -950,9 +951,12 @@ export function StudioSections({
                         alt={`${work.title} — ${STUDIO_INFO.name}`}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="h-full w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                       />
                     )}
+                    <span className="pointer-events-none absolute top-2.5 right-2.5 flex h-8 w-8 items-center justify-center rounded-full border border-gold/45 bg-black/70 text-gold opacity-85 backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-gold group-hover:opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
+                      <Expand className="h-3.5 w-3.5" />
+                    </span>
                   </div>
                   <div className="flex flex-1 flex-col justify-between border-t border-white/10 bg-[#100809] px-3 py-2.5 sm:px-4 sm:py-3">
                     <p className="text-[9px] font-semibold tracking-[0.16em] text-gold uppercase sm:text-[10px] sm:tracking-[0.18em]">
@@ -1238,70 +1242,12 @@ export function StudioSections({
 
       <DossierFlipbookModal open={bookOpen} onClose={() => setBookOpen(false)} />
 
-      {/* LIGHTBOX */}
-      {selectedWork && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedWork.title}
-          onClick={() => setSelectedWork(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-background/90 p-4 backdrop-blur-md sm:p-6"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="animate-hero-rise border-gold-luxe relative my-auto flex max-h-[92dvh] w-full max-w-[min(calc(100vw-1.5rem),40rem)] flex-col overflow-hidden rounded-3xl bg-card shadow-2xl"
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedWork(null)}
-              aria-label="Cerrar vista previa"
-              className="pill-nav-glass absolute top-3.5 right-3.5 z-10 flex h-10 w-10 items-center justify-center rounded-full text-foreground hover:text-gold sm:top-4 sm:right-4"
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <div className="flex max-h-[70dvh] w-full items-center justify-center overflow-hidden bg-[#080506] p-2 sm:p-3">
-              {selectedWork.videoUrl ? (
-                <video
-                  src={selectedWork.videoUrl}
-                  poster={selectedWork.imageUrl}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  controls
-                  className="max-h-[66dvh] w-full object-contain"
-                />
-              ) : (
-                <img
-                  src={selectedWork.imageUrl}
-                  alt={selectedWork.title}
-                  className="max-h-[66dvh] w-full object-contain"
-                />
-              )}
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:flex-nowrap sm:gap-4 sm:p-5">
-              <div className="min-w-0 flex-1">
-                <p className="text-[11px] font-semibold tracking-[0.18em] text-gold uppercase">
-                  {selectedWork.style}
-                </p>
-                <p className="text-base font-bold break-words text-foreground sm:text-lg">
-                  {selectedWork.title}
-                </p>
-              </div>
-              <a
-                href={buildWhatsAppUrl(
-                  `Hola Cochabamba Ink, me gustó el tatuaje "${selectedWork.title}" y quiero cotizar algo similar.`,
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cta-gold shrink-0 rounded-full px-5 py-2.5 text-xs font-bold tracking-[0.14em] uppercase"
-              >
-                Cotizar
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
+      <PortfolioLightbox
+        work={selectedWork}
+        works={visibleWorks.length > 0 ? visibleWorks : artistWorks}
+        artistName={currentArtist.name}
+        onSelectWork={setSelectedWork}
+      />
     </>
   );
 }

@@ -346,9 +346,73 @@
   .animate-subject-float,
   .animate-tattoo-marquee,
   .animate-flip-next,
-  .animate-flip-prev {
+  .animate-flip-prev,
+  .animate-lightbox-backdrop,
+  .animate-lightbox-zoom,
+  .animate-lightbox-slide-next,
+  .animate-lightbox-slide-prev {
     animation: none;
   }
+}
+
+@keyframes lightboxBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightboxStageZoom {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.84);
+    filter: blur(6px) brightness(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0) brightness(1);
+  }
+}
+
+@keyframes lightboxPieceNext {
+  from {
+    opacity: 0;
+    transform: translate3d(40px, 0, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes lightboxPiecePrev {
+  from {
+    opacity: 0;
+    transform: translate3d(-40px, 0, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-lightbox-backdrop {
+  animation: lightboxBackdropIn 260ms var(--ease-emil) both;
+}
+
+.animate-lightbox-zoom {
+  animation: lightboxStageZoom 440ms var(--ease-emil) both;
+}
+
+.animate-lightbox-slide-next {
+  animation: lightboxPieceNext 360ms var(--ease-emil) both;
+}
+
+.animate-lightbox-slide-prev {
+  animation: lightboxPiecePrev 360ms var(--ease-emil) both;
 }
 
 .book-perspective {
