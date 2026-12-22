@@ -12,6 +12,7 @@ import {
   Gavel,
   GraduationCap,
   Instagram,
+  Lock,
   Mail,
   MapPin,
   MessageCircle,
@@ -38,6 +39,8 @@ import {
   STUDIO_WORKS,
   type InterviewTopic,
   type RecognitionCategory,
+  type ResidentArtistProfile,
+  type StudioArtist,
   type TattooWork,
 } from "@/data/elvis-sossa";
 import { BrandMark } from "@/components/layout/Navbar";
@@ -117,14 +120,22 @@ function Reveal({
 
 export function StudioSections({
   activeArtistIndex: controlledArtistIndex,
+  artists = CAROUSEL_ARTISTS,
+  works = STUDIO_WORKS,
+  team = STUDIO_TEAM,
   onPrevArtist,
   onNextArtist,
   onSelectArtist,
+  onOpenMasterAccess,
 }: {
   activeArtistIndex?: number;
+  artists?: ResidentArtistProfile[];
+  works?: TattooWork[];
+  team?: StudioArtist[];
   onPrevArtist?: () => void;
   onNextArtist?: () => void;
   onSelectArtist?: (idx: number) => void;
+  onOpenMasterAccess?: () => void;
 } = {}) {
   const [activeStyle, setActiveStyle] = useState<(typeof STYLES)[number]>("Todos");
   const [activeRecognition, setActiveRecognition] = useState<RecognitionCategory>("Todos");
@@ -139,16 +150,16 @@ export function StudioSections({
   const activeArtistIndex = controlledArtistIndex ?? internalArtistIndex;
   const setActiveArtistIndex = onSelectArtist ?? setInternalArtistIndex;
 
-  const currentArtist = CAROUSEL_ARTISTS[activeArtistIndex] ?? CAROUSEL_ARTISTS[0]!;
+  const currentArtist = artists[activeArtistIndex] ?? artists[0]!;
 
   function prevArtist() {
     if (onPrevArtist) onPrevArtist();
-    else setActiveArtistIndex((activeArtistIndex - 1 + CAROUSEL_ARTISTS.length) % CAROUSEL_ARTISTS.length);
+    else setActiveArtistIndex((activeArtistIndex - 1 + artists.length) % artists.length);
   }
 
   function nextArtist() {
     if (onNextArtist) onNextArtist();
-    else setActiveArtistIndex((activeArtistIndex + 1) % CAROUSEL_ARTISTS.length);
+    else setActiveArtistIndex((activeArtistIndex + 1) % artists.length);
   }
 
   function scrollToEra(index: number) {
@@ -165,7 +176,10 @@ export function StudioSections({
     }
   }
 
-  const artistWorks = STUDIO_WORKS.filter((w) => currentArtist.portfolioIds.includes(w.id));
+  const worksById = new Map(works.map((w) => [w.id, w]));
+  const artistWorks = currentArtist.portfolioIds
+    .map((id) => worksById.get(id))
+    .filter((w): w is TattooWork => Boolean(w));
 
   const visibleWorks =
     activeStyle === "Todos" || !currentArtist.isFounder
@@ -210,8 +224,8 @@ export function StudioSections({
                   <div className="flex items-center gap-3">
                     <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-primary/80 bg-black ring-1 ring-gold/40 shadow-[0_0_24px_oklch(0.585_0.235_25/35%)] sm:h-24 sm:w-24">
                       <img
-                        src={ELVIS_AVATAR_URL}
-                        alt={STUDIO_INFO.fullName}
+                        src={currentArtist.avatarUrl || ELVIS_AVATAR_URL}
+                        alt={currentArtist.name || STUDIO_INFO.fullName}
                         className="h-full w-full object-cover object-top"
                       />
                     </div>
@@ -228,7 +242,7 @@ export function StudioSections({
                       className="text-3xl font-bold tracking-tight text-white sm:text-5xl"
                       style={{ fontFamily: "var(--font-heading)" }}
                     >
-                      Elvis Sossa
+                      {currentArtist.name}
                     </h2>
                     <p className="mt-1 text-xs font-semibold tracking-[0.18em] text-gold uppercase sm:text-sm">
                       {STUDIO_INFO.fullName} · Artista Innato
@@ -237,13 +251,19 @@ export function StudioSections({
                 </div>
 
                 <div className="mt-6 max-w-2xl space-y-4 text-sm leading-relaxed font-normal text-foreground/85 sm:text-base">
-                  <p>
-                    Artista innato y referente del tatuaje estilo libre boliviano, definido en una
-                    palabra: Evolución. Pasó del trabajo en la construcción a fundar{" "}
-                    {STUDIO_INFO.name}, formarse en Buenos Aires junto a Guillermo Caldentey
-                    (Canserbero Tattoo Supply) en arte y mecánica de máquinas, y liderar el
-                    Cochabamba Tattoo Fest y el Panamericano de Tatuajes.
-                  </p>
+                  {currentArtist.bio === CAROUSEL_ARTISTS[0]?.bio ? (
+                    <p>
+                      Artista innato y referente del tatuaje estilo libre boliviano, definido en una
+                      palabra: Evolución. Pasó del trabajo en la construcción a fundar{" "}
+                      {STUDIO_INFO.name}, formarse en Buenos Aires junto a Guillermo Caldentey
+                      (Canserbero Tattoo Supply) en arte y mecánica de máquinas, y liderar el
+                      Cochabamba Tattoo Fest y el Panamericano de Tatuajes.
+                    </p>
+                  ) : (
+                    currentArtist.bio.split("\n\n").map((paragraph, idx) => (
+                      <p key={idx}>{paragraph}</p>
+                    ))
+                  )}
                   <p className="border-l-2 border-gold pl-4 text-sm leading-relaxed text-foreground/90">
                     “{ELVIS_INTERVIEW.leadQuote}”
                   </p>
@@ -837,7 +857,7 @@ export function StudioSections({
           </Reveal>
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {STUDIO_TEAM.map((member, index) => (
+            {team.map((member, index) => (
               <Reveal key={member.name} delay={index * 90} className="h-full">
                 <div
                   className={`tattoo-flank-card flex h-full flex-col justify-between rounded-3xl p-7 ${
@@ -1236,6 +1256,16 @@ export function StudioSections({
             >
               Facebook
             </a>
+            {onOpenMasterAccess && (
+              <button
+                type="button"
+                onClick={onOpenMasterAccess}
+                className="inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-black/40 px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:border-gold/60 hover:text-gold"
+              >
+                <Lock className="h-3 w-3 text-gold" />
+                Cuenta Maestra
+              </button>
+            )}
           </div>
         </div>
       </footer>

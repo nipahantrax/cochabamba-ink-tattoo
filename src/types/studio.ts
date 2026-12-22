@@ -107,3 +107,18 @@ export interface InterviewQA {
   question: string;
   answer: string;
 }
+
+/** Dynamic studio state stored in Vercel Blob and synced across all visitors. */
+export interface StudioCmsState {
+  version: 1;
+  updatedAt: string;
+  artists: ResidentArtistProfile[];
+  works: TattooWork[];
+  team: StudioArtist[];
+}
+
+/** Authentication state for the Elvis Master Console. */
+export interface MasterSessionStatus {
+  authenticated: boolean;
+  configured: boolean;
+}

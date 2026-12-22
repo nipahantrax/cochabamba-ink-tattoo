@@ -1,16 +1,23 @@
 /**
  * Root landing route ("/") for Cochabamba Ink Tattoo Studio.
  *
- * Lifts `activeArtistIndex` so the Hero artist carousel and the synchronized
- * profile, 3D coverflow gallery, and portfolio sections below stay in lockstep.
+ * Loads persisted dynamic studio state from Vercel Blob in the SSR route loader,
+ * synchronizes the Hero carousel with studio sections, and provides Elvis Sossa's
+ * protected Master Studio Console without altering the public design.
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { Crown } from "lucide-react";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { StudioSections } from "@/components/sections/StudioSections";
-import { CAROUSEL_ARTISTS } from "@/data/elvis-sossa";
+import { MasterLoginModal } from "@/components/admin/MasterLoginModal";
+import { MasterStudioConsole } from "@/components/admin/MasterStudioConsole";
+import { buildDefaultStudioCmsState } from "@/data/studio-cms-defaults";
+import { fetchStudioCmsStateFn, getMasterSessionFn } from "@/lib/master-cms";
+import type { StudioCmsState } from "@/types/studio";
 
 export const Route = createFileRoute("/")({
+  loader: async () => await fetchStudioCmsStateFn(),
   head: () => ({
     meta: [
       { title: "Cochabamba Ink Tattoo Studio — Elvis Sossa | Master Tattoo Artist" },
@@ -33,29 +40,102 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const loaderState = Route.useLoaderData();
+  const [cmsState, setCmsState] = useState<StudioCmsState>(
+    () => loaderState ?? buildDefaultStudioCmsState(),
+  );
   const [activeArtistIndex, setActiveArtistIndex] = useState(0);
+  const [masterAuthenticated, setMasterAuthenticated] = useState(false);
+  const [loginModalOpen, setLoginModalOpen] = useState(false);
+  const [consoleOpen, setConsoleOpen] = useState(false);
+
+  const artists = cmsState.artists;
+  const safeArtistIndex = Math.min(activeArtistIndex, Math.max(0, artists.length - 1));
+
+  useEffect(() => {
+    void getMasterSessionFn()
+      .then((status) => {
+        setMasterAuthenticated(status.authenticated);
+        const params = new URLSearchParams(window.location.search);
+        if (params.has("maestro") || window.location.hash === "#maestro") {
+          if (status.authenticated) setConsoleOpen(true);
+          else setLoginModalOpen(true);
+        }
+      })
+      .catch(() => {
+        // Ignore session check failure on offline/static tests
+      });
+  }, []);
 
   function prevArtist() {
-    setActiveArtistIndex((i) => (i - 1 + CAROUSEL_ARTISTS.length) % CAROUSEL_ARTISTS.length);
+    setActiveArtistIndex((i) => (i - 1 + artists.length) % artists.length);
   }
 
   function nextArtist() {
-    setActiveArtistIndex((i) => (i + 1) % CAROUSEL_ARTISTS.length);
+    setActiveArtistIndex((i) => (i + 1) % artists.length);
+  }
+
+  function handleOpenMasterAccess() {
+    if (masterAuthenticated) {
+      setConsoleOpen(true);
+    } else {
+      setLoginModalOpen(true);
+    }
   }
 
   return (
     <main className="min-h-screen w-full overflow-x-clip bg-background text-foreground">
       <HeroSection
-        activeArtistIndex={activeArtistIndex}
+        activeArtistIndex={safeArtistIndex}
+        artists={artists}
+        works={cmsState.works}
         onPrevArtist={prevArtist}
         onNextArtist={nextArtist}
         onSelectArtist={setActiveArtistIndex}
       />
       <StudioSections
-        activeArtistIndex={activeArtistIndex}
+        activeArtistIndex={safeArtistIndex}
+        artists={artists}
+        works={cmsState.works}
+        team={cmsState.team}
         onPrevArtist={prevArtist}
         onNextArtist={nextArtist}
         onSelectArtist={setActiveArtistIndex}
+        onOpenMasterAccess={handleOpenMasterAccess}
+      />
+
+      {masterAuthenticated && !consoleOpen && (
+        <button
+          type="button"
+          onClick={() => setConsoleOpen(true)}
+          className="cta-gold fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold tracking-[0.14em] uppercase shadow-2xl"
+        >
+          <Crown className="h-4 w-4" />
+          Panel Maestro
+        </button>
+      )}
+
+      <MasterLoginModal
+        open={loginModalOpen}
+        onClose={() => setLoginModalOpen(false)}
+        onSuccess={() => {
+          setMasterAuthenticated(true);
+          setLoginModalOpen(false);
+          setConsoleOpen(true);
+        }}
+      />
+
+      <MasterStudioConsole
+        open={consoleOpen}
+        cmsState={cmsState}
+        activeArtistIndex={safeArtistIndex}
+        onClose={() => setConsoleOpen(false)}
+        onSelectArtistIndex={setActiveArtistIndex}
+        onStateUpdated={setCmsState}
+        onLoggedOut={() => {
+          setMasterAuthenticated(false);
+          setConsoleOpen(false);
+        }}
       />
     </main>
   );

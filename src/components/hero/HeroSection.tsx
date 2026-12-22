@@ -14,33 +14,42 @@ import {
   STUDIO_WORKS,
 } from "@/data/elvis-sossa";
 import { Navbar } from "@/components/layout/Navbar";
+import type { ResidentArtistProfile, TattooWork } from "@/types/studio";
 
 export function HeroSection({
   activeArtistIndex = 0,
+  artists = CAROUSEL_ARTISTS,
+  works = STUDIO_WORKS,
   onPrevArtist,
   onNextArtist,
   onSelectArtist,
 }: {
   activeArtistIndex?: number;
+  artists?: ResidentArtistProfile[];
+  works?: TattooWork[];
   onPrevArtist?: () => void;
   onNextArtist?: () => void;
   onSelectArtist?: (idx: number) => void;
 }) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const touchStartX = useRef<number | null>(null);
-  const artist = CAROUSEL_ARTISTS[activeArtistIndex] ?? CAROUSEL_ARTISTS[0]!;
-  const artistWorks = STUDIO_WORKS.filter((w) => artist.portfolioIds.includes(w.id));
-  const marqueeWorks = [...artistWorks, ...artistWorks, ...artistWorks];
+  const artist = artists[activeArtistIndex] ?? artists[0]!;
+  const worksById = new Map(works.map((w) => [w.id, w]));
+  const artistWorks = artist.portfolioIds
+    .map((id) => worksById.get(id))
+    .filter((w): w is TattooWork => Boolean(w));
+  const marqueeWorks =
+    artistWorks.length > 0 ? [...artistWorks, ...artistWorks, ...artistWorks] : [];
 
   // Preload all artist hero cutouts & avatars on mount so switching artists on mobile/tablet is instant
   useEffect(() => {
-    for (const item of CAROUSEL_ARTISTS) {
+    for (const item of artists) {
       const heroImg = new Image();
       heroImg.src = item.heroImageUrl;
       const avatarImg = new Image();
       avatarImg.src = item.avatarUrl;
     }
-  }, []);
+  }, [artists]);
 
   function handleTouchStart(e: TouchEvent<HTMLElement>) {
     touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -255,7 +264,7 @@ export function HeroSection({
           </h1>
           {onSelectArtist && (
             <div className="pointer-events-auto mt-2 flex items-center justify-center gap-1.5">
-              {CAROUSEL_ARTISTS.map((a, i) => (
+              {artists.map((a, i) => (
                 <button
                   key={a.id}
                   type="button"
