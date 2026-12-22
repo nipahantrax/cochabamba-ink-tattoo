@@ -12,7 +12,10 @@ import { HeroSection } from "@/components/hero/HeroSection";
 import { StudioSections } from "@/components/sections/StudioSections";
 import { MasterLoginModal } from "@/components/admin/MasterLoginModal";
 import { MasterStudioConsole } from "@/components/admin/MasterStudioConsole";
-import { buildDefaultStudioCmsState } from "@/data/studio-cms-defaults";
+import {
+  buildDefaultStudioCmsState,
+  createTeamEntryFromArtist,
+} from "@/data/studio-cms-defaults";
 import { fetchStudioCmsStateFn, getMasterSessionFn } from "@/lib/master-cms";
 import type { StudioCmsState } from "@/types/studio";
 
@@ -49,7 +52,14 @@ function Index() {
   const [loginModalOpen, setLoginModalOpen] = useState(false);
   const [consoleOpen, setConsoleOpen] = useState(false);
 
-  const artists = cmsState.artists;
+  const visibleArtists = cmsState.artists.filter((a) => !a.hidden || a.isFounder);
+  const artists = visibleArtists.length > 0 ? visibleArtists : cmsState.artists;
+  const visibleTeam = artists.map((artist) => {
+    const teamMatch = cmsState.team.find(
+      (t) => t.name.toLowerCase() === artist.name.toLowerCase(),
+    );
+    return createTeamEntryFromArtist(artist, teamMatch?.bio);
+  });
   const safeArtistIndex = Math.min(activeArtistIndex, Math.max(0, artists.length - 1));
 
   useEffect(() => {
@@ -97,7 +107,7 @@ function Index() {
         activeArtistIndex={safeArtistIndex}
         artists={artists}
         works={cmsState.works}
-        team={cmsState.team}
+        team={visibleTeam}
         onPrevArtist={prevArtist}
         onNextArtist={nextArtist}
         onSelectArtist={setActiveArtistIndex}

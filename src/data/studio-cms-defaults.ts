@@ -153,6 +153,7 @@ export function hydrateStudioCmsState(raw?: Partial<StudioCmsState> | null): Stu
       portfolioIds,
       bio: String(a.bio || builtIn?.bio || "").slice(0, 2400),
       isFounder,
+      ...(Boolean(a.hidden) && !isFounder ? { hidden: true } : {}),
     });
   }
 

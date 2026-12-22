@@ -81,6 +81,8 @@ export interface ResidentArtistProfile {
   bio: string;
   /** Enables Founder-exclusive sections (45-page magazine, World Tattoo Events interview, chronology). */
   isFounder?: boolean;
+  /** When true, temporarily hides this resident artist from the public site without deleting data. */
+  hidden?: boolean;
 }
 
 /** Single page inside Elvis Sossa's 3D flipbook digital magazine. */

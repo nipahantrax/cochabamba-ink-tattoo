@@ -46,4 +46,17 @@ describe("Studio CMS hydration & design safety", () => {
     expect(hydrated.artists[1]?.name).toBe("Mateo Vargas");
     expect(hydrated.team.some((t) => t.name === "Mateo Vargas")).toBe(true);
   });
+
+  it("supports hiding resident profiles while never allowing Founder Elvis Sossa to be hidden", () => {
+    const defaults = buildDefaultStudioCmsState();
+    const hydrated = hydrateStudioCmsState({
+      ...defaults,
+      artists: defaults.artists.map((a) => ({ ...a, hidden: true })),
+    });
+
+    const elvis = hydrated.artists.find((a) => a.id === "elvis");
+    const manalii = hydrated.artists.find((a) => a.id === "manalii");
+    expect(elvis?.hidden).toBeUndefined();
+    expect(manalii?.hidden).toBe(true);
+  });
 });

@@ -12,6 +12,8 @@ import {
   Check,
   Crown,
   Edit3,
+  Eye,
+  EyeOff,
   ImagePlus,
   Loader2,
   LogOut,
@@ -191,6 +193,25 @@ export function MasterStudioConsole({
     setConfirmDeleteArtistId(null);
     onSelectArtistIndex(0);
     setSelectedPortfolioArtistId("elvis");
+  }
+
+  async function handleToggleArtistVisibility(artist: ResidentArtistProfile) {
+    if (artist.isFounder) return;
+    const willHide = !artist.hidden;
+    const nextArtists: ResidentArtistProfile[] = cmsState.artists.map((a) => {
+      if (a.id !== artist.id) return a;
+      if (willHide) return { ...a, hidden: true };
+      const { hidden: _removed, ...rest } = a;
+      return rest;
+    });
+
+    await persistState(
+      { ...cmsState, artists: nextArtists },
+      willHide ? `Ocultando perfil de ${artist.name}...` : `Activando perfil de ${artist.name}...`,
+    );
+    if (willHide) {
+      onSelectArtistIndex(0);
+    }
   }
 
   async function handleAddPortfolioWorks(e: ChangeEvent<HTMLInputElement>) {
@@ -509,13 +530,62 @@ export function MasterStudioConsole({
               {cmsState.artists.map((artist, idx) => {
                 const count = artist.portfolioIds.length;
                 const deleting = confirmDeleteArtistId === artist.id;
+                const isHidden = Boolean(artist.hidden) && !artist.isFounder;
 
                 return (
                   <div
                     key={artist.id}
-                    className="tattoo-flank-card border-gold-luxe flex flex-col justify-between rounded-3xl p-5"
+                    className={`tattoo-flank-card border-gold-luxe flex flex-col justify-between rounded-3xl p-5 transition-opacity ${
+                      isHidden ? "border-white/15 bg-black/50 opacity-75" : ""
+                    }`}
                   >
                     <div>
+                      <div className="mb-3 flex items-center justify-between gap-2">
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] uppercase ${
+                            isHidden
+                              ? "border-amber-500/40 bg-amber-950/40 text-amber-200"
+                              : "border-emerald-500/40 bg-emerald-950/35 text-emerald-300"
+                          }`}
+                        >
+                          {isHidden ? (
+                            <>
+                              <EyeOff className="h-3 w-3" />
+                              Oculto · Pausado
+                            </>
+                          ) : (
+                            <>
+                              <Eye className="h-3 w-3" />
+                              Visible en la Web
+                            </>
+                          )}
+                        </span>
+
+                        {!artist.isFounder && (
+                          <button
+                            type="button"
+                            onClick={() => void handleToggleArtistVisibility(artist)}
+                            className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[10px] font-bold tracking-[0.12em] uppercase transition-colors ${
+                              isHidden
+                                ? "border-emerald-500/50 bg-emerald-950/45 text-emerald-200 hover:bg-emerald-500 hover:text-black"
+                                : "border-white/20 bg-black/60 text-foreground/80 hover:border-gold hover:text-gold"
+                            }`}
+                          >
+                            {isHidden ? (
+                              <>
+                                <Eye className="h-3 w-3" />
+                                Activar
+                              </>
+                            ) : (
+                              <>
+                                <EyeOff className="h-3 w-3" />
+                                Ocultar
+                              </>
+                            )}
+                          </button>
+                        )}
+                      </div>
+
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-3">
                           <img
@@ -674,6 +744,7 @@ export function MasterStudioConsole({
                           className="h-5 w-5 rounded-full object-cover object-top"
                         />
                         {artist.name} ({artist.portfolioIds.length})
+                        {artist.hidden ? " · Oculto" : ""}
                       </button>
                     );
                   })}

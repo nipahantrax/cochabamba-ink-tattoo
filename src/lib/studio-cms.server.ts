@@ -41,6 +41,7 @@ const artistSchema = z.object({
   portfolioIds: z.array(z.string().min(1)).max(80),
   bio: z.string().min(1).max(2400),
   isFounder: z.boolean().optional(),
+  hidden: z.boolean().optional(),
 });
 
 const teamSchema = z.object({

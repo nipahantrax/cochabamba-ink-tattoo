@@ -13,6 +13,8 @@ import {
   ArrowDown,
   Check,
   CheckCircle2,
+  Eye,
+  EyeOff,
   ImagePlus,
   Loader2,
   Sparkles,
@@ -153,6 +155,9 @@ export function NewArtistWizard({
   const [workUploadError, setWorkUploadError] = useState<string | null>(null);
 
   // Publish state
+  const [startHidden, setStartHidden] = useState(
+    Boolean(initialArtist?.hidden) && !initialArtist?.isFounder,
+  );
   const [publishing, setPublishing] = useState(false);
   const [publishError, setPublishError] = useState<string | null>(null);
   const cutoutInputRef = useRef<HTMLInputElement>(null);
@@ -363,6 +368,7 @@ export function NewArtistWizard({
         portfolioIds: publishedWorks.map((w) => w.id),
         bio: bio.trim().slice(0, 2400),
         ...(initialArtist?.isFounder ? { isFounder: true } : {}),
+        ...(startHidden && !initialArtist?.isFounder ? { hidden: true } : {}),
       };
 
       await onPublish({
@@ -1029,6 +1035,39 @@ export function NewArtistWizard({
               </p>
             </div>
           </div>
+
+          {!initialArtist?.isFounder && (
+            <div className="flex flex-col justify-between gap-3 rounded-2xl border border-white/15 bg-black/45 p-4 sm:flex-row sm:items-center">
+              <div className="flex items-start gap-3">
+                {startHidden ? (
+                  <EyeOff className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                ) : (
+                  <Eye className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                )}
+                <div>
+                  <p className="text-xs font-bold text-white">
+                    {startHidden ? "Guardar Oculto por Ahora" : "Visible al Público Inmediatamente"}
+                  </p>
+                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                    Puedes dejar el perfil apagado y activarlo más adelante cuando decidas sin
+                    perder datos ni fotos.
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setStartHidden((v) => !v)}
+                className={`shrink-0 rounded-full border px-4 py-2 text-[11px] font-bold tracking-[0.12em] uppercase transition-colors ${
+                  startHidden
+                    ? "border-gold/50 bg-black/70 text-gold hover:bg-gold hover:text-background"
+                    : "border-emerald-500/45 bg-emerald-950/40 text-emerald-200 hover:border-gold"
+                }`}
+              >
+                {startHidden ? "Cambiar a Visible" : "Ocultar al Guardar"}
+              </button>
+            </div>
+          )}
 
           {publishError && (
             <div className="rounded-2xl border border-primary/60 bg-primary/20 px-4 py-3 text-xs font-medium text-white">
